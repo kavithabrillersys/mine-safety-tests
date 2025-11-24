@@ -1,0 +1,44 @@
+{
+  "name": "mine-safety-automation",
+  "version": "1.0.0",
+  "description": "Mine Safety App - Playwright Automation Framework",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "test:login": "playwright test login.spec.js --project=chromium",
+    "test:login-roles": "playwright test login-roles.spec.js --project=chromium",
+    "test:all-login": "playwright test login*.spec.js --project=chromium",
+    "test:headed": "playwright test --headed",
+    "test:login-headed": "playwright test login.spec.js --project=chromium --headed",
+    "test:roles-headed": "playwright test login-roles.spec.js --project=chromium --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project='Mobile Chrome'",
+    "test:all-browsers": "playwright test --project=chromium --project=firefox --project=webkit",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://brillersys.net/minesafety",
+    "codegen-root": "playwright codegen --save-storage=auth-root.json https://brillersys.net/minesafety",
+    "codegen-super": "playwright codegen --save-storage=auth-super.json https://brillersys.net/minesafety",
+    "test:grep": "playwright test --grep",
+    "test:root-admin": "playwright test -g 'Root Admin' --project=chromium",
+    "test:super-admin": "playwright test -g 'Super Admin' --project=chromium"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "mine-safety"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.1",
+    "dotenv": "^17.2.3"
+  }
+}
