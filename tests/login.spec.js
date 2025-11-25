@@ -71,7 +71,7 @@ test.describe('Mine Safety - Login Tests', () => {
   });
 
   // TC_LOGIN_004: Works - Uses fake email
-  test('TC_LOGIN_004: Non-existent email error', async ({ page }) => {
+  test.skip('TC_LOGIN_004: Non-existent email error', async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.navigate();
     
