@@ -1,41 +1,51 @@
-name: Playwright Tests
+name: Playwright Tests  # Workflow name, displayed in GitHub Actions
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master ]  # Trigger workflow when pushing to main/master
   pull_request:
-    branches: [ main, master ]
+    branches: [ main, master ]  # Trigger workflow on pull requests to main/master
 
 jobs:
   test:
-    timeout-minutes: 60
-    runs-on: ubuntu-latest
+    timeout-minutes: 60  # Maximum 60 minutes per job
+    runs-on: ubuntu-latest  # Use the latest Ubuntu runner
 
     steps:
-    - name: Checkout repository
+    - name: Checkout repository  # Step 1: checkout the code from repo
       uses: actions/checkout@v4
 
-    - name: Setup Node.js
+    - name: Setup Node.js  # Step 2: setup Node environment
       uses: actions/setup-node@v4
       with:
-        node-version: lts/*
+        node-version: lts/*  # Use latest LTS Node version
 
-    - name: Install dependencies
-      run: npm ci
+    - name: Install dependencies  # Step 3: install npm dependencies
+      run: npm ci  # Clean install of packages
 
-    - name: Install Playwright Browsers
+    - name: Install Playwright Browsers  # Step 4: install all Playwright browsers
       run: npx playwright install --with-deps
 
-    - name: Run Playwright tests
+    - name: Run Playwright tests (all browsers)  # Step 5: run tests in all browsers
       run: npx playwright test --reporter=html
-      continue-on-error: true   # Continue even if some tests fail
+      continue-on-error: true  # Continue workflow even if some tests fail
 
-    - name: Upload Playwright HTML report
+    - name: Run Playwright tests (Chrome only)  # Step 6: run only Chrome tests
+      run: npx playwright test --project=chromium --reporter=html --output=playwright-report-chrome
+      continue-on-error: true  # Continue workflow even if some tests fail
+
+    - name: Upload Playwright HTML report (all browsers)  # Step 7: upload all-browser report
       uses: actions/upload-artifact@v4
-      if: always()   # Upload regardless of test outcome
+      if: always()  # Upload even if tests fail
       with:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
 
-        
+    - name: Upload Playwright HTML report (Chrome only)  # Step 8: upload Chrome-only report
+      uses: actions/upload-artifact@v4
+      if: always()  # Upload even if tests fail
+      with:
+        name: playwright-report-chrome
+        path: playwright-report-chrome/
+        retention-days: 30
