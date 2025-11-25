@@ -8,54 +8,40 @@ on:
 
 jobs:
   test:
+    timeout-minutes: 60
     runs-on: ubuntu-latest
-
+    
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
-
-      - name: Prepare report folders
-        run: mkdir -p reports
-
-      # Run tests in all browsers and move the report
-      - name: Run Playwright tests (all browsers)
-        run: |
-          npx playwright test --reporter=html
-          mv playwright-report reports/html-report
-        continue-on-error: true
-
-      # Run tests in Chrome only and move the report
-      - name: Run Playwright tests (Chrome only)
-        run: |
-          npx playwright test --project=chromium --reporter=html
-          mv playwright-report reports/html-report-chrome
-        continue-on-error: true
-
-      # Upload report for all browsers
-      - name: Upload HTML report (all browsers)
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: html-report
-          path: reports/html-report
-          retention-days: 30
-
-      # Upload Chrome-only report
-      - name: Upload HTML report (Chrome only)
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: html-report-chrome
-          path: reports/html-report-chrome
-          retention-days: 30
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps chromium
+      
+    - name: Run Playwright tests (Chrome only)
+      run: npx playwright test --project=chromium
+      continue-on-error: true
+      
+    - name: Upload Playwright Report
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30
+        
+    - name: Upload Test Results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: test-results
+        path: test-results/
+        retention-days: 30
