@@ -9,4 +9,4 @@ node_modules/
 New-Item .gitignore
 reports/
 .env
-package-lock.json
+
