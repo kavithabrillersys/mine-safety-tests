@@ -1,59 +1,58 @@
-name: Playwright Tests  # Workflow name displayed in GitHub Actions
+name: Playwright Tests
 
 on:
   push:
-    branches: [ main, master ]  # Trigger workflow on push
+    branches: [ main, master ]
   pull_request:
-    branches: [ main, master ]  # Trigger workflow on PR
+    branches: [ main, master ]
 
 jobs:
   test:
-    timeout-minutes: 60
     runs-on: ubuntu-latest
 
     steps:
-    # Step 1: Checkout repository
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    # Step 2: Setup Node.js
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
 
-    # Step 3: Install dependencies
-    - name: Install dependencies
-      run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-    # Step 4: Install Playwright Browsers
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
 
-    # Step 5: Run Playwright tests (all browsers)
-    - name: Run Playwright tests (all browsers)
-      run: npx playwright test --reporter=html --output=reports/html-report
-      continue-on-error: true  # Continue even if some tests fail
+      # Run tests in all browsers and generate HTML report
+      - name: Run Playwright tests (all browsers)
+        run: |
+          npx playwright test --reporter=html
+          npx playwright show-report --output=reports/html-report
+        continue-on-error: true
 
-    # Step 6: Run Playwright tests (Chrome only)
-    - name: Run Playwright tests (Chrome only)
-      run: npx playwright test --project=chromium --reporter=html --output=reports/html-report-chrome
-      continue-on-error: true
+      # Run tests in Chrome only and generate HTML report
+      - name: Run Playwright tests (Chrome only)
+        run: |
+          npx playwright test --project=chromium --reporter=html
+          npx playwright show-report --output=reports/html-report-chrome
+        continue-on-error: true
 
-    # Step 7: Upload Playwright HTML report (all browsers)
-    - name: Upload HTML report (all browsers)
-      uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: html-report
-        path: reports/html-report/
-        retention-days: 30
+      # Upload all browsers report
+      - name: Upload HTML report (all browsers)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: html-report
+          path: reports/html-report/
+          retention-days: 30
 
-    # Step 8: Upload Playwright HTML report (Chrome only)
-    - name: Upload HTML report (Chrome only)
-      uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: html-report-chrome
-        path: reports/html-report-chrome/
-        retention-days: 30
+      # Upload Chrome only report
+      - name: Upload HTML report (Chrome only)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: html-report-chrome
+          path: reports/html-report-chrome/
+          retention-days: 30
