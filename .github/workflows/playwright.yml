@@ -33,16 +33,13 @@ jobs:
     # Step 5: Run Playwright tests (all browsers)
     - name: Run Playwright tests (all browsers)
       run: |
-        npx playwright test --reporter=html
-        # Generate HTML report folder to upload
-        npx playwright show-report --reporter=html --output=playwright-report
+        npx playwright test --reporter=html --output=playwright-report
       continue-on-error: true
 
     # Step 6: Run Playwright tests (Chrome only)
     - name: Run Playwright tests (Chrome only)
       run: |
-        npx playwright test --project=chromium --reporter=html
-        npx playwright show-report --reporter=html --output=playwright-report-chrome
+        npx playwright test --project=chromium --reporter=html --output=playwright-report-chrome
       continue-on-error: true
 
     # Step 7: Upload Playwright HTML report (all browsers)
