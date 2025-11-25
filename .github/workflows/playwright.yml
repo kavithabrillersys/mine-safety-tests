@@ -32,24 +32,32 @@ jobs:
 
     # Step 5: Run Playwright tests (all browsers)
     - name: Run Playwright tests (all browsers)
-      run: npx playwright test --reporter=html --output=playwright-report
-      continue-on-error: true  # Continue workflow even if tests fail
+      run: |
+        # Run tests and output to playwright-report folder
+        npx playwright test --reporter=html --output=playwright-report
+      continue-on-error: true
 
     # Step 6: Run Playwright tests (Chrome only)
     - name: Run Playwright tests (Chrome only)
-      run: npx playwright test --project=chromium --reporter=html --output=playwright-report-chrome
+      run: |
+        # Run Chrome-only tests and output to playwright-report-chrome folder
+        npx playwright test --project=chromium --reporter=html --output=playwright-report-chrome
       continue-on-error: true
 
-    # Step 7: Upload Playwright HTML report (all browsers)
+    # Step 7: List folders to debug (optional)
+    - name: List generated folders
+      run: ls -R
+
+    # Step 8: Upload Playwright HTML report (all browsers)
     - name: Upload Playwright HTML report (all browsers)
       uses: actions/upload-artifact@v4
-      if: always()  # Upload regardless of test outcome
+      if: always()
       with:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
 
-    # Step 8: Upload Playwright HTML report (Chrome only)
+    # Step 9: Upload Playwright HTML report (Chrome only)
     - name: Upload Playwright HTML report (Chrome only)
       uses: actions/upload-artifact@v4
       if: always()
