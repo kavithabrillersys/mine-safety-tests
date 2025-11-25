@@ -2,9 +2,9 @@ name: Playwright Tests  # Workflow name displayed in GitHub Actions
 
 on:
   push:
-    branches: [ main, master ]  # Trigger workflow on push
+    branches: [ main, master ]
   pull_request:
-    branches: [ main, master ]  # Trigger workflow on PR
+    branches: [ main, master ]
 
 jobs:
   test:
@@ -30,23 +30,19 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
 
-    # Step 5: Run Playwright tests (all browsers)
+    # Step 5: Ensure report folders exist
+    - name: Create report folders
+      run: mkdir -p playwright-report playwright-report-chrome
+
+    # Step 6: Run Playwright tests (all browsers)
     - name: Run Playwright tests (all browsers)
-      run: |
-        # Run tests and output to playwright-report folder
-        npx playwright test --reporter=html --output=playwright-report
+      run: npx playwright test --reporter=html --output=playwright-report
       continue-on-error: true
 
-    # Step 6: Run Playwright tests (Chrome only)
+    # Step 7: Run Playwright tests (Chrome only)
     - name: Run Playwright tests (Chrome only)
-      run: |
-        # Run Chrome-only tests and output to playwright-report-chrome folder
-        npx playwright test --project=chromium --reporter=html --output=playwright-report-chrome
+      run: npx playwright test --project=chromium --reporter=html --output=playwright-report-chrome
       continue-on-error: true
-
-    # Step 7: List folders to debug (optional)
-    - name: List generated folders
-      run: ls -R
 
     # Step 8: Upload Playwright HTML report (all browsers)
     - name: Upload Playwright HTML report (all browsers)
