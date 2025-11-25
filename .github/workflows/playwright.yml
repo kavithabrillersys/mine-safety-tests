@@ -1,39 +1,51 @@
-name: Playwright Tests  # Workflow name, displayed in GitHub Actions
+name: Playwright Tests  # Workflow name displayed in GitHub Actions
 
 on:
   push:
-    branches: [ main, master ]  # Trigger workflow when pushing to main/master
+    branches: [ main, master ]  # Trigger workflow on push
   pull_request:
-    branches: [ main, master ]  # Trigger workflow on pull requests to main/master
+    branches: [ main, master ]  # Trigger workflow on PR
 
 jobs:
   test:
-    timeout-minutes: 60  # Maximum 60 minutes per job
-    runs-on: ubuntu-latest  # Use the latest Ubuntu runner
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
 
     steps:
+    # Step 1: Checkout repository
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    # Step 2: Setup Node.js
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
         node-version: lts/*
 
+    # Step 3: Install dependencies
     - name: Install dependencies
       run: npm ci
 
+    # Step 4: Install Playwright Browsers
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
 
+    # Step 5: Run Playwright tests (all browsers)
     - name: Run Playwright tests (all browsers)
-      run: npx playwright test --reporter=html --output=playwright-report
+      run: |
+        npx playwright test --reporter=html
+        # Generate HTML report folder to upload
+        npx playwright show-report --reporter=html --output=playwright-report
       continue-on-error: true
 
+    # Step 6: Run Playwright tests (Chrome only)
     - name: Run Playwright tests (Chrome only)
-      run: npx playwright test --project=chromium --reporter=html --output=playwright-report-chrome
+      run: |
+        npx playwright test --project=chromium --reporter=html
+        npx playwright show-report --reporter=html --output=playwright-report-chrome
       continue-on-error: true
 
+    # Step 7: Upload Playwright HTML report (all browsers)
     - name: Upload Playwright HTML report (all browsers)
       uses: actions/upload-artifact@v4
       if: always()
@@ -42,6 +54,7 @@ jobs:
         path: playwright-report/
         retention-days: 30
 
+    # Step 8: Upload Playwright HTML report (Chrome only)
     - name: Upload Playwright HTML report (Chrome only)
       uses: actions/upload-artifact@v4
       if: always()
