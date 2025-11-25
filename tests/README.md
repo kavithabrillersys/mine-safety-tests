@@ -441,7 +441,12 @@ ISC
 
 ## 👤 Author
 
-Mine Safety Automation Team
+**Mine Safety Automation Team**  
+Brillersys Automation Team  
+
+Automation framework for testing Mine Safety applications using Playwright and CI/CD.  
+Contact: kavitha.bharathiraja@brillersys.com
+
 
 ---
 
