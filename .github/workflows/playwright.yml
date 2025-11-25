@@ -25,34 +25,37 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      # Run tests in all browsers and generate HTML report
+      - name: Prepare report folders
+        run: mkdir -p reports
+
+      # Run tests in all browsers and move the report
       - name: Run Playwright tests (all browsers)
         run: |
           npx playwright test --reporter=html
-          npx playwright show-report --output=reports/html-report
+          mv playwright-report reports/html-report
         continue-on-error: true
 
-      # Run tests in Chrome only and generate HTML report
+      # Run tests in Chrome only and move the report
       - name: Run Playwright tests (Chrome only)
         run: |
           npx playwright test --project=chromium --reporter=html
-          npx playwright show-report --output=reports/html-report-chrome
+          mv playwright-report reports/html-report-chrome
         continue-on-error: true
 
-      # Upload all browsers report
+      # Upload report for all browsers
       - name: Upload HTML report (all browsers)
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: html-report
-          path: reports/html-report/
+          path: reports/html-report
           retention-days: 30
 
-      # Upload Chrome only report
+      # Upload Chrome-only report
       - name: Upload HTML report (Chrome only)
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: html-report-chrome
-          path: reports/html-report-chrome/
+          path: reports/html-report-chrome
           retention-days: 30
