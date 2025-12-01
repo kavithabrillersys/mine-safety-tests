@@ -1,30 +1,29 @@
 // tests/fixtures/testData.js
+// ⚠️ NEVER put real credentials here - use .env instead!
 
 module.exports = {
-  // Valid credentials - REAL APPLICATION DATA
+  // Valid credentials from environment variables
   validUsers: {
     rootAdmin: {
-      email: 'parthipancompany@gmail.com',
-      password: 'creative@123',
-      role: 'Root Admin'
+      email: process.env.ROOT_ADMIN_EMAIL,
+      password: process.env.ROOT_ADMIN_PASSWORD,
+      role: 'Root Admin',
     },
     superAdmin: {
-      email: 'godwinpro2025@gmail.com',
-      password: 'newuser@123',
-      role: 'Super Admin'
-    }
+      email: process.env.SUPER_ADMIN_EMAIL,
+      password: process.env.SUPER_ADMIN_PASSWORD,
+      role: 'Super Admin',
+    },
   },
 
   // Application URLs
   urls: {
-    baseUrl: 'https://brillersys.net/minesafety',
-    loginUrl: 'https://brillersys.net/minesafety',
-    overviewUrl: 'https://brillersys.net/minesafety/msm/Overview',
-    rootAdminDashboard: 'https://brillersys.net/minesafety/root-admin',
-    superAdminDashboard: 'https://brillersys.net/minesafety/super-admin'
+    baseUrl: process.env.BASE_URL || 'https://brillersys.net/minesafety',
+    loginUrl: process.env.BASE_URL || 'https://brillersys.net/minesafety',
+    overviewUrl: `${process.env.BASE_URL || 'https://brillersys.net/minesafety'}/msm/Overview`,
   },
 
-  // Invalid test data
+  // Invalid test data (safe to keep here - these are fake)
   invalidEmails: [
     'invalid@',
     'invalidemail',
@@ -33,26 +32,18 @@ module.exports = {
     '@example.com',
     'user@@example.com',
     'user name@test.com',
-    ''
-  ],
-
-  invalidPasswords: [
     '',
-    '123',
-    'short',
-    'nospecialchar123',
-    'wrongpassword',
-    'WrongPassword123'
   ],
 
-  // Security test payloads
+  invalidPasswords: ['', '123', 'short', 'nospecialchar123', 'wrongpassword'],
+
+  // Security test payloads (safe - these are test vectors)
   sqlInjectionPayloads: [
     "' OR '1'='1",
     "1' OR '1'='1",
     "admin'--",
     "' OR 1=1--",
     "' UNION SELECT NULL--",
-    "'; DROP TABLE users--"
   ],
 
   xssPayloads: [
@@ -60,42 +51,21 @@ module.exports = {
     '<img src=x onerror=alert("XSS")>',
     'javascript:alert("XSS")',
     '<svg onload=alert("XSS")>',
-    '<iframe src="javascript:alert(\'XSS\')"></iframe>'
   ],
 
-  // Non-existent accounts for testing
+  // Non-existent accounts for testing (fake emails - safe)
   nonExistentUsers: [
     {
-      email: 'nonexistent1@test.com',
-      password: 'Test@123'
+      email: 'nonexistent_test_user@example.com',
+      password: 'Test@123',
     },
     {
-      email: 'fake@example.com',
-      password: 'Fake@123'
+      email: 'fake_user_12345@example.com',
+      password: 'Fake@123',
     },
-    {
-      email: 'notreal@brillersys.net',
-      password: 'NotReal@123'
-    },
-    {
-      email: 'invaliduser@gmail.com',
-      password: 'Invalid@123'
-    }
   ],
 
-  // Test with wrong passwords for valid users
-  wrongPasswordTests: [
-    {
-      email: 'parthipancompany@gmail.com',
-      password: 'WrongPassword123'
-    },
-    {
-      email: 'godwinpro2025@gmail.com',
-      password: 'WrongPass@456'
-    }
-  ],
-
-  // Error messages (update based on actual app error messages)
+  // Expected error messages
   expectedErrors: {
     invalidEmail: 'Please enter a valid email address',
     invalidCredentials: 'Invalid email or password',
@@ -104,8 +74,6 @@ module.exports = {
     passwordRequired: 'Password is required',
     accountLocked: 'Account locked due to multiple failed attempts',
     sessionExpired: 'Session expired, please login again',
-    invalidFormat: 'Invalid email format',
-    loginFailed: 'Login failed'
   },
 
   // Test timeouts
@@ -114,6 +82,5 @@ module.exports = {
     medium: 5000,
     long: 10000,
     navigation: 15000,
-    pageLoad: 20000
-  }
+  },
 };

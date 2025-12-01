@@ -3,28 +3,32 @@
 class LoginPage {
   constructor(page) {
     this.page = page;
-    
+
     // Auth0 login form selectors
     this.emailInput = page.locator('input[type="email"]');
     this.passwordInput = page.locator('input[type="password"]');
     this.loginButton = page.locator('button[type="submit"]');
-    
+
     // Additional selectors for extended functionality
     this.errorMessage = page.locator('.error, [role="alert"], .alert-danger, .error-message');
-    this.passwordToggle = page.locator('[aria-label*="password"], button[type="button"]').filter({ hasText: /show|hide/i });
+    this.passwordToggle = page
+      .locator('[aria-label*="password"], button[type="button"]')
+      .filter({ hasText: /show|hide/i });
     this.forgotPasswordLink = page.locator('a[href*="forgot"], a:has-text("Forgot")');
     this.rememberMeCheckbox = page.locator('input[type="checkbox"][name*="remember"]');
-    this.logoutButton = page.locator('button:has-text("Logout"), a:has-text("Logout"), [data-testid="logout"]');
+    this.logoutButton = page.locator(
+      'button:has-text("Logout"), a:has-text("Logout"), [data-testid="logout"]'
+    );
   }
 
   async navigate() {
     const baseUrl = process.env.BASE_URL || 'https://brillersys.net/minesafety';
     console.log('🔗 Navigating to:', baseUrl);
-    
+
     await this.page.goto(baseUrl);
     await this.page.waitForLoadState('networkidle');
     await this.page.waitForTimeout(2000);
-    
+
     // Wait for email input to be visible
     await this.emailInput.waitFor({ state: 'visible', timeout: 10000 });
     console.log('✅ Login page loaded');
@@ -32,11 +36,11 @@ class LoginPage {
 
   async login(email, password) {
     console.log('Logging in with:', email);
-    
+
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
     await this.loginButton.click();
-    
+
     // Wait for navigation to complete
     try {
       await this.page.waitForURL('**/Overview', { timeout: 20000 });
@@ -44,14 +48,14 @@ class LoginPage {
     } catch (error) {
       console.log('⚠️ Login failed - did not navigate to Overview');
       console.log('Current URL:', this.page.url());
-      
+
       // Check for error messages
       const hasError = await this.hasErrorMessage();
       if (hasError) {
         const errorMsg = await this.getErrorMessage();
         console.log('Error message:', errorMsg);
       }
-      
+
       // Don't throw - let the test assertion handle it
     }
   }
@@ -109,7 +113,11 @@ class LoginPage {
       return errorText.trim();
     } catch {
       // Check for Auth0 specific error messages
-      const auth0Error = await this.page.locator('.auth0-lock-error-msg, .auth0-global-message-error').first().textContent().catch(() => '');
+      const auth0Error = await this.page
+        .locator('.auth0-lock-error-msg, .auth0-global-message-error')
+        .first()
+        .textContent()
+        .catch(() => '');
       return auth0Error.trim() || 'No error message found';
     }
   }
@@ -121,7 +129,9 @@ class LoginPage {
         return await this.errorMessage.first().isVisible();
       }
       // Check Auth0 specific errors
-      const auth0ErrorCount = await this.page.locator('.auth0-lock-error-msg, .auth0-global-message-error').count();
+      const auth0ErrorCount = await this.page
+        .locator('.auth0-lock-error-msg, .auth0-global-message-error')
+        .count();
       return auth0ErrorCount > 0;
     } catch {
       return false;
@@ -153,7 +163,7 @@ class LoginPage {
   async hasForgotPasswordLink() {
     try {
       const count = await this.forgotPasswordLink.count();
-      return count > 0 && await this.forgotPasswordLink.first().isVisible();
+      return count > 0 && (await this.forgotPasswordLink.first().isVisible());
     } catch {
       return false;
     }
@@ -202,7 +212,7 @@ class LoginPage {
   async logout() {
     try {
       // First check if we're on a logged-in page
-      if (!await this.isLoggedIn()) {
+      if (!(await this.isLoggedIn())) {
         console.log('⚠️ Not logged in, skipping logout');
         return;
       }
@@ -235,7 +245,6 @@ class LoginPage {
       console.log('⚠️ Logout button not found, clearing session manually');
       await this.page.context().clearCookies();
       await this.navigate();
-      
     } catch (error) {
       console.log('⚠️ Logout error:', error.message);
     }
@@ -276,11 +285,11 @@ class LoginPage {
 
   // Browser validation message (HTML5 validation)
   async getEmailValidationMessage() {
-    return await this.emailInput.evaluate(el => el.validationMessage);
+    return await this.emailInput.evaluate((el) => el.validationMessage);
   }
 
   async getPasswordValidationMessage() {
-    return await this.passwordInput.evaluate(el => el.validationMessage);
+    return await this.passwordInput.evaluate((el) => el.validationMessage);
   }
 
   // Check for specific Auth0 elements

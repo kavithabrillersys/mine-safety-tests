@@ -13,9 +13,9 @@ class TestHelpers {
    */
   static async takeScreenshot(page, testName) {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    await page.screenshot({ 
+    await page.screenshot({
       path: `test-results/screenshots/${testName}-${timestamp}.png`,
-      fullPage: true 
+      fullPage: true,
     });
   }
 
@@ -33,7 +33,7 @@ class TestHelpers {
    * Get validation message from input field
    */
   static async getValidationMessage(element) {
-    return await element.evaluate(el => el.validationMessage);
+    return await element.evaluate((el) => el.validationMessage);
   }
 
   /**
@@ -83,9 +83,9 @@ class TestHelpers {
    * Wait for error message to appear
    */
   static async waitForError(page, timeout = 3000) {
-    await page.waitForSelector('.error, .alert-error, [role="alert"]', { 
-      state: 'visible', 
-      timeout 
+    await page.waitForSelector('.error, .alert-error, [role="alert"]', {
+      state: 'visible',
+      timeout,
     });
   }
 
@@ -111,8 +111,10 @@ class TestHelpers {
    * Check if user is logged in
    */
   static async isLoggedIn(page) {
-    return await page.url().includes('Overview') || 
-           await page.locator('text=Welcome back').isVisible();
+    return (
+      (await page.url().includes('Overview')) ||
+      (await page.locator('text=Welcome back').isVisible())
+    );
   }
 
   /**
@@ -127,7 +129,7 @@ class TestHelpers {
    */
   static setupConsoleErrorCapture(page) {
     const errors = [];
-    page.on('console', msg => {
+    page.on('console', (msg) => {
       if (msg.type() === 'error') {
         errors.push(msg.text());
       }

@@ -1,12 +1,22 @@
+# Node
+node_modules/
+package-lock.json
 
 # Playwright
-node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-New-Item .gitignore
+
+# Reports
 reports/
+
+# Environment
 .env
 
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
