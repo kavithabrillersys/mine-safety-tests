@@ -27,7 +27,8 @@ class LoginPage {
 
     await this.page.goto(baseUrl);
     await this.page.waitForLoadState('networkidle');
-    await this.page.waitForTimeout(2000);
+    
+    // ✅ Removed waitForTimeout(2000) - next line already waits for element
 
     // Wait for email input to be visible
     await this.emailInput.waitFor({ state: 'visible', timeout: 10000 });
@@ -251,9 +252,7 @@ class LoginPage {
   }
 
   // Security testing helpers
-  async waitForResponse(timeout = 3000) {
-    await this.page.waitForTimeout(timeout);
-  }
+  // ✅ REMOVED: async waitForResponse() - was just calling waitForTimeout
 
   async clearEmailField() {
     await this.emailInput.clear();

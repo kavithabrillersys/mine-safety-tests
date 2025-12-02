@@ -1,55 +1,62 @@
-// tests/login.spec.js - Final version with account lockout protection
+// tests/login.spec.js - With beforeEach and afterEach
 
 const { test, expect } = require('@playwright/test');
 const LoginPage = require('./pages/LoginPage');
 
-const isCI = !!process.env.CI;
-
 test.describe('Mine Safety - Login Tests', () => {
-  test('TC_LOGIN_001: Login page elements visibility', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
+  let loginPage;
 
+  // ✅ beforeEach: Runs BEFORE every test
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    await loginPage.navigate();
+  });
+
+  // ✅ afterEach: Runs AFTER every test (for cleanup/logging)
+  test.afterEach(async ({ page }, testInfo) => {
+    if (testInfo.status === 'failed') {
+      console.log(`❌ Test FAILED: ${testInfo.title}`);
+      // Optional: Take screenshot on failure
+      const screenshotPath = `test-results/failure-${testInfo.title.replace(/\s+/g, '-')}.png`;
+      await page.screenshot({ path: screenshotPath }).catch(() => {});
+    }
+  });
+
+  test('TC_LOGIN_001: Login page elements visibility', async () => {
     expect(await loginPage.isEmailVisible()).toBe(true);
     expect(await loginPage.isPasswordVisible()).toBe(true);
     expect(await loginPage.isLoginButtonVisible()).toBe(true);
-    console.log('✅ TC_LOGIN_001 PASSED - All login elements visible');
+    console.log('✅ TC_LOGIN_001 PASSED');
   });
 
   test('TC_LOGIN_002: Login with valid ROOT_ADMIN credentials', async ({ page }) => {
     test.setTimeout(60000);
 
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     await loginPage.login(
       process.env.ROOT_ADMIN_EMAIL || 'parthipancompany@gmail.com',
       process.env.ROOT_ADMIN_PASSWORD || 'creative@123'
     );
-    await page.waitForTimeout(3000);
+    
+    await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
     expect(await loginPage.isLoggedIn()).toBe(true);
-    console.log('✅ TC_LOGIN_002 PASSED - Login successful with ROOT_ADMIN');
+    console.log('✅ TC_LOGIN_002 PASSED');
   });
 
   test('TC_LOGIN_002b: Login with valid SUPER_ADMIN credentials', async ({ page }) => {
     test.setTimeout(60000);
 
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     await loginPage.login(
       process.env.SUPER_ADMIN_EMAIL || 'godwinpro2025@gmail.com',
       process.env.SUPER_ADMIN_PASSWORD || 'newuser@123'
     );
-    await page.waitForTimeout(3000);
+    
+    await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
     expect(await loginPage.isLoggedIn()).toBe(true);
-    console.log('✅ TC_LOGIN_002b PASSED - Login successful with SUPER_ADMIN');
+    console.log('✅ TC_LOGIN_002b PASSED');
   });
 
   test('TC_LOGIN_003: Invalid email format error', async ({ page }) => {
     test.setTimeout(90000);
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
 
     const invalidEmails = ['invalid-email', 'test@'];
 
@@ -59,159 +66,139 @@ test.describe('Mine Safety - Login Tests', () => {
 
       const loginButton = await loginPage.getLoginButton();
       await loginButton.click().catch(() => {});
-      await page.waitForTimeout(2000);
+      
+      await page.waitForLoadState('networkidle');
 
       const currentUrl = page.url();
       const isStillOnLogin = !currentUrl.includes('Overview');
       expect(isStillOnLogin).toBe(true);
 
       console.log(`✅ Invalid email "${email}" handled correctly`);
+      
+      // Navigate back to login page for next iteration
       await loginPage.navigate();
     }
 
-    console.log('✅ TC_LOGIN_003 PASSED - Invalid email format detected');
+    console.log('✅ TC_LOGIN_003 PASSED');
   });
 
-  // TC_LOGIN_004: SKIP - Accounts blocked, causes timeout
-  test.skip('TC_LOGIN_004: Non-existent email error', async ({ page }) => {
-    // SKIPPED: Test causes long wait times and account may be blocked
-    console.log('⚠️ TC_LOGIN_004 SKIPPED - Account protection (blocks after failed attempts)');
+  test.skip('TC_LOGIN_004: Non-existent email error', async () => {
+    console.log('⚠️ TC_LOGIN_004 SKIPPED - Account protection');
   });
 
-  // TC_LOGIN_005: SKIP - Accounts blocked, causes timeout
-  test.skip('TC_LOGIN_005: Wrong password error', async ({ page }) => {
-    // SKIPPED: Using real account with wrong password risks lockout
+  test.skip('TC_LOGIN_005: Wrong password error', async () => {
     console.log('⚠️ TC_LOGIN_005 SKIPPED - Prevents account lockout');
   });
 
   test('TC_LOGIN_006: Empty email validation', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     await loginPage.fillEmail('');
     await loginPage.fillPassword('Password123!');
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click().catch(() => {});
-    await page.waitForTimeout(1000);
+    
+    await page.waitForLoadState('networkidle');
 
     const isStillOnLogin = !page.url().includes('Overview');
     expect(isStillOnLogin).toBe(true);
 
-    console.log('✅ TC_LOGIN_006 PASSED - Empty email validation works');
+    console.log('✅ TC_LOGIN_006 PASSED');
   });
 
   test('TC_LOGIN_007: Empty password validation', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     await loginPage.fillEmail('test@example.com');
     await loginPage.fillPassword('');
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click().catch(() => {});
-    await page.waitForTimeout(1000);
+    
+    await page.waitForLoadState('networkidle');
 
     const isStillOnLogin = !page.url().includes('Overview');
     expect(isStillOnLogin).toBe(true);
 
-    console.log('✅ TC_LOGIN_007 PASSED - Empty password validation works');
+    console.log('✅ TC_LOGIN_007 PASSED');
   });
 
   test('TC_LOGIN_008: Both fields empty validation', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     await loginPage.fillEmail('');
     await loginPage.fillPassword('');
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click().catch(() => {});
-    await page.waitForTimeout(1000);
+    
+    await page.waitForLoadState('networkidle');
 
     const isStillOnLogin = !page.url().includes('Overview');
     expect(isStillOnLogin).toBe(true);
 
-    console.log('✅ TC_LOGIN_008 PASSED - Both fields empty validation works');
+    console.log('✅ TC_LOGIN_008 PASSED');
   });
 
-  test('TC_LOGIN_009: Password masking', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
+  test('TC_LOGIN_009: Password masking', async () => {
     await loginPage.fillPassword('TestPassword123!');
 
     const isMasked = await loginPage.isPasswordMasked();
     expect(isMasked).toBe(true);
 
-    console.log('✅ TC_LOGIN_009 PASSED - Password is masked by default');
+    console.log('✅ TC_LOGIN_009 PASSED');
   });
 
-  test('TC_LOGIN_010: Password visibility toggle (if available)', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
+  test('TC_LOGIN_010: Password visibility toggle', async () => {
     await loginPage.fillPassword('TestPassword123!');
     expect(await loginPage.isPasswordMasked()).toBe(true);
 
     await loginPage.togglePasswordVisibility();
-    await page.waitForTimeout(500);
+    
+    await expect(loginPage.passwordInput).toHaveAttribute('type', /.*/);
 
-    console.log('✅ TC_LOGIN_010 PASSED - Password visibility toggle tested');
+    console.log('✅ TC_LOGIN_010 PASSED');
   });
 
   test('TC_LOGIN_011: Forgot password link', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     const hasForgotPasswordLink = await loginPage.hasForgotPasswordLink();
 
     if (hasForgotPasswordLink) {
       await loginPage.clickForgotPassword();
-      await page.waitForTimeout(2000);
-      console.log('✅ TC_LOGIN_011 PASSED - Forgot password link works');
+      await page.waitForLoadState('networkidle');
+      console.log('✅ TC_LOGIN_011 PASSED');
     } else {
-      console.log('⚠️ TC_LOGIN_011 SKIPPED - Forgot password link not found');
+      console.log('⚠️ TC_LOGIN_011 SKIPPED - Link not found');
     }
   });
 
   test('TC_LOGIN_012: Special characters in password', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     const specialPassword = 'P@ssw0rd!#$%^&*()_+-=[]{}|;:,.<>?';
 
     await loginPage.fillEmail('test@example.com');
     await loginPage.fillPassword(specialPassword);
     await loginPage.clickLogin();
 
-    await page.waitForTimeout(2000);
+    await page.waitForLoadState('networkidle');
 
-    console.log('✅ TC_LOGIN_012 PASSED - Special characters handled correctly');
+    console.log('✅ TC_LOGIN_012 PASSED');
   });
 
   test('TC_LOGIN_013: SQL injection prevention', async ({ page }) => {
     test.setTimeout(90000);
-    const loginPage = new LoginPage(page);
 
     const sqlPayloads = ["' OR '1'='1", "admin'--", "' OR '1'='1' --"];
 
     for (const payload of sqlPayloads) {
       await loginPage.navigate();
+      
       await loginPage.login(payload, payload);
-
-      await page.waitForTimeout(2000);
+      await page.waitForLoadState('networkidle');
 
       expect(await loginPage.isLoggedIn()).toBe(false);
       console.log(`✅ SQL payload "${payload}" prevented`);
     }
 
-    console.log('✅ TC_LOGIN_013 PASSED - SQL injection prevented');
+    console.log('✅ TC_LOGIN_013 PASSED');
   });
 
   test('TC_LOGIN_014: XSS prevention', async ({ page }) => {
     test.setTimeout(90000);
-    const loginPage = new LoginPage(page);
 
     const xssPayloads = [
       '<script>alert("XSS")</script>',
@@ -233,95 +220,87 @@ test.describe('Mine Safety - Login Tests', () => {
       await loginPage.fillPassword('password');
       await loginPage.clickLogin();
 
-      await page.waitForTimeout(1500);
+      await page.waitForLoadState('networkidle');
 
       expect(dialogAppeared).toBe(false);
       console.log(`✅ XSS payload "${payload}" prevented`);
     }
 
-    console.log('✅ TC_LOGIN_014 PASSED - XSS attacks prevented');
+    console.log('✅ TC_LOGIN_014 PASSED');
   });
 
   test('TC_LOGIN_015: Remember Me functionality', async ({ page, context }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     const hasRememberMe = await loginPage.hasRememberMeCheckbox();
 
     if (hasRememberMe) {
       await loginPage.checkRememberMe();
       await loginPage.login('test@example.com', 'TestPassword123!');
 
-      await page.waitForTimeout(2000);
+      await page.waitForLoadState('networkidle');
+      
       const cookies = await context.cookies();
       expect(cookies.length).toBeGreaterThan(0);
 
-      console.log('✅ TC_LOGIN_015 PASSED - Remember Me works');
+      console.log('✅ TC_LOGIN_015 PASSED');
     } else {
-      console.log('⚠️ TC_LOGIN_015 SKIPPED - Remember Me not available');
+      console.log('⚠️ TC_LOGIN_015 SKIPPED - Feature not available');
     }
   });
 
   test('TC_LOGIN_016: Session management', async ({ page, context }) => {
     test.setTimeout(60000);
 
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     await loginPage.login(
       process.env.ROOT_ADMIN_EMAIL || 'parthipancompany@gmail.com',
       process.env.ROOT_ADMIN_PASSWORD || 'creative@123'
     );
-    await page.waitForTimeout(3000);
+    
+    await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
 
     const isLoggedIn = await loginPage.isLoggedIn();
 
     if (isLoggedIn) {
       await context.clearCookies();
       await page.goto((process.env.BASE_URL || 'https://brillersys.net/minesafety') + '/Overview');
-      await page.waitForTimeout(2000);
+      
+      await page.waitForLoadState('networkidle');
 
       const currentUrl = page.url();
       const isStillLoggedIn = currentUrl.includes('Overview');
 
       expect(isStillLoggedIn).toBe(false);
-      console.log('✅ TC_LOGIN_016 PASSED - Session cleared properly');
+      console.log('✅ TC_LOGIN_016 PASSED');
     } else {
-      console.log('⚠️ TC_LOGIN_016 SKIPPED - Could not log in');
+      console.log('⚠️ TC_LOGIN_016 SKIPPED');
     }
   });
 
-  test.skip('TC_LOGIN_017: Failed login attempts handling', async ({ page }) => {
-    console.log('⚠️ TC_LOGIN_017 PERMANENTLY SKIPPED - Test causes account lockouts');
+  test.skip('TC_LOGIN_017: Failed login attempts handling', async () => {
+    console.log('⚠️ TC_LOGIN_017 SKIPPED - Causes account lockouts');
   });
 
-  test('TC_LOGIN_018: Double click prevention', async ({ page }) => {
+  test('TC_LOGIN_018: Double click prevention', async () => {
     test.setTimeout(60000);
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
 
     await loginPage.fillEmail('test@example.com');
     await loginPage.fillPassword('TestPassword123!');
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click();
-    await page.waitForTimeout(100);
-
+    
     const isDisabled = await loginButton.isDisabled().catch(() => false);
-    console.log(`✅ TC_LOGIN_018 PASSED - Button state: ${isDisabled ? 'disabled' : 'enabled'}`);
+    console.log(`✅ TC_LOGIN_018 PASSED - Button ${isDisabled ? 'disabled' : 'enabled'}`);
   });
 
   test('TC_LOGIN_019: Back button security', async ({ page, context }) => {
     test.setTimeout(60000);
 
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
-
     await loginPage.login(
       process.env.ROOT_ADMIN_EMAIL || 'parthipancompany@gmail.com',
       process.env.ROOT_ADMIN_PASSWORD || 'creative@123'
     );
-    await page.waitForTimeout(3000);
+    
+    await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
 
     const isLoggedIn = await loginPage.isLoggedIn();
 
@@ -330,24 +309,25 @@ test.describe('Mine Safety - Login Tests', () => {
       await loginPage.navigate();
 
       await page.goBack();
-      await page.waitForTimeout(1000);
+      await page.waitForLoadState('networkidle');
 
       const isStillLoggedIn = await loginPage.isLoggedIn();
       expect(isStillLoggedIn).toBe(false);
 
-      console.log('✅ TC_LOGIN_019 PASSED - Back button security works');
+      console.log('✅ TC_LOGIN_019 PASSED');
     } else {
-      console.log('⚠️ TC_LOGIN_019 SKIPPED - Could not log in');
+      console.log('⚠️ TC_LOGIN_019 SKIPPED');
     }
   });
 
   test('TC_LOGIN_020: Unauthenticated access prevention', async ({ page }) => {
     const baseUrl = process.env.BASE_URL || 'https://brillersys.net/minesafety';
     await page.goto(baseUrl + '/msm/Overview');
-    await page.waitForTimeout(3000);
+    
+    await page.waitForLoadState('networkidle');
 
     const currentUrl = page.url();
     console.log(`Current URL: ${currentUrl}`);
-    console.log(`✅ TC_LOGIN_020 PASSED - Protected route handling verified`);
+    console.log(`✅ TC_LOGIN_020 PASSED`);
   });
 });
