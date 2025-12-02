@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20  # Changed from 18 to 20
 
       - name: Install dependencies
         run: npm ci
@@ -26,9 +26,18 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
 
+      - name: Create .env file
+        run: |
+          echo "BASE_URL=${{ secrets.BASE_URL }}" >> .env
+          echo "ROOT_ADMIN_EMAIL=${{ secrets.ROOT_ADMIN_EMAIL }}" >> .env
+          echo "ROOT_ADMIN_PASSWORD=${{ secrets.ROOT_ADMIN_PASSWORD }}" >> .env
+          echo "SUPER_ADMIN_EMAIL=${{ secrets.SUPER_ADMIN_EMAIL }}" >> .env
+          echo "SUPER_ADMIN_PASSWORD=${{ secrets.SUPER_ADMIN_PASSWORD }}" >> .env
+          echo "DEFAULT_TIMEOUT=30000" >> .env
+          echo "HEADLESS=true" >> .env
+
       - name: Run Playwright tests (Chrome only)
         run: npx playwright test --project=chromium
-        continue-on-error: true
 
       - name: Upload Playwright Report
         uses: actions/upload-artifact@v4
