@@ -1,5 +1,8 @@
 // ui-tests/pages/auth/LoginPage.js
 
+const TestHelpers = require('../../utils/testHelpers');
+const logger = require('../../utils/logger');
+
 class LoginPage {
   constructor(page) {
     this.page = page;
@@ -22,21 +25,19 @@ class LoginPage {
   }
 
   async navigate() {
-    const baseUrl = process.env.BASE_URL || 'https://brillersys.net/minesafety';
-    console.log('🔗 Navigating to:', baseUrl);
+    const baseUrl = TestHelpers.getEnv('BASE_URL', 'https://brillersys.net/minesafety');
+    logger.info(`Navigating to: ${baseUrl}`);
 
     await this.page.goto(baseUrl);
-    await this.page.waitForLoadState('networkidle');
-    
-    // ✅ Removed waitForTimeout(2000) - next line already waits for element
+    await TestHelpers.waitForNetworkIdle(this.page);
 
     // Wait for email input to be visible
-    await this.emailInput.waitFor({ state: 'visible', timeout: 10000 });
-    console.log('✅ Login page loaded');
+    await TestHelpers.waitForElement(this.emailInput, 10000);
+    logger.success('Login page loaded');
   }
 
   async login(email, password) {
-    console.log('Logging in with:', email);
+    logger.step('Login', `Attempting login with: ${email}`);
 
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
@@ -44,20 +45,18 @@ class LoginPage {
 
     // Wait for navigation to complete
     try {
-      await this.page.waitForURL('**/Overview', { timeout: 20000 });
-      console.log('✅ Logged in successfully');
+      await TestHelpers.waitForURL(this.page, /Overview/, 20000);
+      logger.success('Logged in successfully');
     } catch (error) {
-      console.log('⚠️ Login failed - did not navigate to Overview');
-      console.log('Current URL:', this.page.url());
+      logger.warn('Login failed - did not navigate to Overview');
+      logger.debug('Current URL', { url: this.page.url() });
 
       // Check for error messages
       const hasError = await this.hasErrorMessage();
       if (hasError) {
         const errorMsg = await this.getErrorMessage();
-        console.log('Error message:', errorMsg);
+        logger.error('Login error message', { message: errorMsg });
       }
-
-      // Don't throw - let the test assertion handle it
     }
   }
 
@@ -124,19 +123,7 @@ class LoginPage {
   }
 
   async hasErrorMessage() {
-    try {
-      const count = await this.errorMessage.count();
-      if (count > 0) {
-        return await this.errorMessage.first().isVisible();
-      }
-      // Check Auth0 specific errors
-      const auth0ErrorCount = await this.page
-        .locator('.auth0-lock-error-msg, .auth0-global-message-error')
-        .count();
-      return auth0ErrorCount > 0;
-    } catch {
-      return false;
-    }
+    return await TestHelpers.elementExists(this.errorMessage);
   }
 
   // Password masking and visibility methods
@@ -147,27 +134,21 @@ class LoginPage {
 
   async togglePasswordVisibility() {
     try {
-      // Try to find and click password visibility toggle
       const toggleButton = this.passwordToggle.first();
       const isVisible = await toggleButton.isVisible({ timeout: 2000 });
       if (isVisible) {
         await toggleButton.click();
       } else {
-        console.log('⚠️ Password visibility toggle not found');
+        logger.warn('Password visibility toggle not found');
       }
     } catch (error) {
-      console.log('⚠️ Password toggle not available on this login form');
+      logger.warn('Password toggle not available on this login form');
     }
   }
 
   // Forgot password methods
   async hasForgotPasswordLink() {
-    try {
-      const count = await this.forgotPasswordLink.count();
-      return count > 0 && (await this.forgotPasswordLink.first().isVisible());
-    } catch {
-      return false;
-    }
+    return await TestHelpers.elementExists(this.forgotPasswordLink);
   }
 
   async clickForgotPassword() {
@@ -176,12 +157,7 @@ class LoginPage {
 
   // Remember Me methods
   async hasRememberMeCheckbox() {
-    try {
-      const count = await this.rememberMeCheckbox.count();
-      return count > 0;
-    } catch {
-      return false;
-    }
+    return await TestHelpers.elementExists(this.rememberMeCheckbox);
   }
 
   async checkRememberMe() {
@@ -191,7 +167,7 @@ class LoginPage {
         await checkbox.check();
       }
     } catch {
-      console.log('⚠️ Remember Me checkbox not found');
+      logger.warn('Remember Me checkbox not found');
     }
   }
 
@@ -214,7 +190,7 @@ class LoginPage {
     try {
       // First check if we're on a logged-in page
       if (!(await this.isLoggedIn())) {
-        console.log('⚠️ Not logged in, skipping logout');
+        logger.warn('Not logged in, skipping logout');
         return;
       }
 
@@ -234,7 +210,7 @@ class LoginPage {
           if (isVisible) {
             await element.click();
             await this.page.waitForURL(/login|auth/, { timeout: 5000 });
-            console.log('✅ Logged out successfully');
+            logger.success('Logged out successfully');
             return;
           }
         } catch {
@@ -243,16 +219,13 @@ class LoginPage {
       }
 
       // If no logout button found, manually clear session
-      console.log('⚠️ Logout button not found, clearing session manually');
-      await this.page.context().clearCookies();
+      logger.warn('Logout button not found, clearing session manually');
+      await TestHelpers.clearSession(this.page.context());
       await this.navigate();
     } catch (error) {
-      console.log('⚠️ Logout error:', error.message);
+      logger.error('Logout error', { error: error.message });
     }
   }
-
-  // Security testing helpers
-  // ✅ REMOVED: async waitForResponse() - was just calling waitForTimeout
 
   async clearEmailField() {
     await this.emailInput.clear();
@@ -302,14 +275,13 @@ class LoginPage {
     try {
       await this.page.waitForNavigation({ timeout });
     } catch (error) {
-      console.log('⚠️ Navigation timeout or no navigation occurred');
+      logger.warn('Navigation timeout or no navigation occurred');
     }
   }
 
   // Screenshot for debugging
   async takeScreenshot(filename) {
-    await this.page.screenshot({ path: `screenshots/${filename}`, fullPage: true });
-    console.log(`📸 Screenshot saved: ${filename}`);
+    await TestHelpers.takeScreenshot(this.page, filename);
   }
 }
 
