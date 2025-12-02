@@ -1,7 +1,7 @@
-// tests/login.spec.js - With beforeEach and afterEach
+// ui-tests/e2e/auth/login.spec.js
 
 const { test, expect } = require('@playwright/test');
-const LoginPage = require('./pages/LoginPage');
+const LoginPage = require('../../pages/auth/LoginPage');
 
 test.describe('Mine Safety - Login Tests', () => {
   let loginPage;

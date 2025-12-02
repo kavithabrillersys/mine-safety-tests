@@ -1,4 +1,4 @@
-// tests/pages/LoginPage.js
+// ui-tests/pages/auth/LoginPage.js
 
 class LoginPage {
   constructor(page) {

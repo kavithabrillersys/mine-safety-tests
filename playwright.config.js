@@ -7,7 +7,7 @@ const path = require('path');
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 module.exports = defineConfig({
-  testDir: './tests',
+  testDir:'./ui-tests',
 
   timeout: 30 * 1000,
   fullyParallel: true,
