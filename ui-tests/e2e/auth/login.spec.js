@@ -24,7 +24,7 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_001: Login page elements visibility', async () => {
     logger.testStart('TC_LOGIN_001');
-    
+
     expect(await loginPage.isEmailVisible()).toBe(true);
     expect(await loginPage.isPasswordVisible()).toBe(true);
     expect(await loginPage.isLoginButtonVisible()).toBe(true);
@@ -38,7 +38,7 @@ test.describe('Mine Safety - Login Tests', () => {
       TestHelpers.getEnv('ROOT_ADMIN_EMAIL', 'parthipancompany@gmail.com'),
       TestHelpers.getEnv('ROOT_ADMIN_PASSWORD', 'creative@123')
     );
-    
+
     await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
     expect(await loginPage.isLoggedIn()).toBe(true);
   });
@@ -51,7 +51,7 @@ test.describe('Mine Safety - Login Tests', () => {
       TestHelpers.getEnv('SUPER_ADMIN_EMAIL', 'godwinpro2025@gmail.com'),
       TestHelpers.getEnv('SUPER_ADMIN_PASSWORD', 'newuser@123')
     );
-    
+
     await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
     expect(await loginPage.isLoggedIn()).toBe(true);
   });
@@ -68,7 +68,7 @@ test.describe('Mine Safety - Login Tests', () => {
 
       const loginButton = await loginPage.getLoginButton();
       await loginButton.click().catch(() => {});
-      
+
       await TestHelpers.waitForNetworkIdle(page);
 
       const currentUrl = page.url();
@@ -76,7 +76,7 @@ test.describe('Mine Safety - Login Tests', () => {
       expect(isStillOnLogin).toBe(true);
 
       logger.debug(`Invalid email "${email}" handled correctly`);
-      
+
       await loginPage.navigate();
     }
   });
@@ -91,13 +91,13 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_006: Empty email validation', async ({ page }) => {
     logger.testStart('TC_LOGIN_006');
-    
+
     await loginPage.fillEmail('');
     await loginPage.fillPassword('Password123!');
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click().catch(() => {});
-    
+
     await TestHelpers.waitForNetworkIdle(page);
 
     const isStillOnLogin = !page.url().includes('Overview');
@@ -106,13 +106,13 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_007: Empty password validation', async ({ page }) => {
     logger.testStart('TC_LOGIN_007');
-    
+
     await loginPage.fillEmail('test@example.com');
     await loginPage.fillPassword('');
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click().catch(() => {});
-    
+
     await TestHelpers.waitForNetworkIdle(page);
 
     const isStillOnLogin = !page.url().includes('Overview');
@@ -121,13 +121,13 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_008: Both fields empty validation', async ({ page }) => {
     logger.testStart('TC_LOGIN_008');
-    
+
     await loginPage.fillEmail('');
     await loginPage.fillPassword('');
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click().catch(() => {});
-    
+
     await TestHelpers.waitForNetworkIdle(page);
 
     const isStillOnLogin = !page.url().includes('Overview');
@@ -136,7 +136,7 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_009: Password masking', async () => {
     logger.testStart('TC_LOGIN_009');
-    
+
     await loginPage.fillPassword('TestPassword123!');
 
     const isMasked = await loginPage.isPasswordMasked();
@@ -145,18 +145,18 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_010: Password visibility toggle', async () => {
     logger.testStart('TC_LOGIN_010');
-    
+
     await loginPage.fillPassword('TestPassword123!');
     expect(await loginPage.isPasswordMasked()).toBe(true);
 
     await loginPage.togglePasswordVisibility();
-    
+
     await expect(loginPage.passwordInput).toHaveAttribute('type', /.*/);
   });
 
   test('TC_LOGIN_011: Forgot password link', async ({ page }) => {
     logger.testStart('TC_LOGIN_011');
-    
+
     const hasForgotPasswordLink = await loginPage.hasForgotPasswordLink();
 
     if (hasForgotPasswordLink) {
@@ -169,7 +169,7 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_012: Special characters in password', async ({ page }) => {
     logger.testStart('TC_LOGIN_012');
-    
+
     const specialPassword = 'P@ssw0rd!#$%^&*()_+-=[]{}|;:,.<>?';
 
     await loginPage.fillEmail('test@example.com');
@@ -187,7 +187,7 @@ test.describe('Mine Safety - Login Tests', () => {
 
     for (const payload of sqlPayloads) {
       await loginPage.navigate();
-      
+
       await loginPage.login(payload, payload);
       await TestHelpers.waitForNetworkIdle(page);
 
@@ -211,7 +211,7 @@ test.describe('Mine Safety - Login Tests', () => {
       await loginPage.navigate();
 
       let dialogAppeared = false;
-      page.once('dialog', async (dialog) => {
+      page.once('dialog', async dialog => {
         dialogAppeared = true;
         await dialog.dismiss();
       });
@@ -229,7 +229,7 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_015: Remember Me functionality', async ({ page, context }) => {
     logger.testStart('TC_LOGIN_015');
-    
+
     const hasRememberMe = await loginPage.hasRememberMeCheckbox();
 
     if (hasRememberMe) {
@@ -237,7 +237,7 @@ test.describe('Mine Safety - Login Tests', () => {
       await loginPage.login('test@example.com', 'TestPassword123!');
 
       await TestHelpers.waitForNetworkIdle(page);
-      
+
       const cookies = await context.cookies();
       expect(cookies.length).toBeGreaterThan(0);
     } else {
@@ -253,15 +253,17 @@ test.describe('Mine Safety - Login Tests', () => {
       TestHelpers.getEnv('ROOT_ADMIN_EMAIL', 'parthipancompany@gmail.com'),
       TestHelpers.getEnv('ROOT_ADMIN_PASSWORD', 'creative@123')
     );
-    
+
     await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
 
     const isLoggedIn = await loginPage.isLoggedIn();
 
     if (isLoggedIn) {
       await TestHelpers.clearSession(context);
-      await page.goto(TestHelpers.getEnv('BASE_URL', 'https://brillersys.net/minesafety') + '/Overview');
-      
+      await page.goto(
+        TestHelpers.getEnv('BASE_URL', 'https://brillersys.net/minesafety') + '/Overview'
+      );
+
       await TestHelpers.waitForNetworkIdle(page);
 
       const currentUrl = page.url();
@@ -286,7 +288,7 @@ test.describe('Mine Safety - Login Tests', () => {
 
     const loginButton = await loginPage.getLoginButton();
     await loginButton.click();
-    
+
     const isDisabled = await loginButton.isDisabled().catch(() => false);
     logger.debug(`Button ${isDisabled ? 'disabled' : 'enabled'} after click`);
   });
@@ -299,7 +301,7 @@ test.describe('Mine Safety - Login Tests', () => {
       TestHelpers.getEnv('ROOT_ADMIN_EMAIL', 'parthipancompany@gmail.com'),
       TestHelpers.getEnv('ROOT_ADMIN_PASSWORD', 'creative@123')
     );
-    
+
     await expect(page).toHaveURL(/Overview/, { timeout: 15000 });
 
     const isLoggedIn = await loginPage.isLoggedIn();
@@ -320,10 +322,10 @@ test.describe('Mine Safety - Login Tests', () => {
 
   test('TC_LOGIN_020: Unauthenticated access prevention', async ({ page }) => {
     logger.testStart('TC_LOGIN_020');
-    
+
     const baseUrl = TestHelpers.getEnv('BASE_URL', 'https://brillersys.net/minesafety');
     await page.goto(baseUrl + '/msm/Overview');
-    
+
     await TestHelpers.waitForNetworkIdle(page);
 
     const currentUrl = page.url();

@@ -15,14 +15,14 @@ class TestHelpers {
     const filename = `${testName}-${description}-${timestamp}.png`
       .replace(/\s+/g, '-')
       .toLowerCase();
-    
+
     const screenshotPath = path.join('screenshots', filename);
-    
+
     // Create screenshots directory if it doesn't exist
     if (!fs.existsSync('screenshots')) {
       fs.mkdirSync('screenshots', { recursive: true });
     }
-    
+
     await page.screenshot({ path: screenshotPath, fullPage: true });
     console.log(`📸 Screenshot saved: ${screenshotPath}`);
     return screenshotPath;
@@ -107,18 +107,21 @@ class TestHelpers {
     const numbers = '0123456789';
     const special = '!@#$%^&*()_+-=';
     const allChars = uppercase + lowercase + numbers + special;
-    
+
     let password = '';
     password += uppercase[Math.floor(Math.random() * uppercase.length)];
     password += lowercase[Math.floor(Math.random() * lowercase.length)];
     password += numbers[Math.floor(Math.random() * numbers.length)];
     password += special[Math.floor(Math.random() * special.length)];
-    
+
     for (let i = password.length; i < length; i++) {
       password += allChars[Math.floor(Math.random() * allChars.length)];
     }
-    
-    return password.split('').sort(() => Math.random() - 0.5).join('');
+
+    return password
+      .split('')
+      .sort(() => Math.random() - 0.5)
+      .join('');
   }
 
   /**

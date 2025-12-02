@@ -257,11 +257,11 @@ class LoginPage {
 
   // Browser validation message (HTML5 validation)
   async getEmailValidationMessage() {
-    return await this.emailInput.evaluate((el) => el.validationMessage);
+    return await this.emailInput.evaluate(el => el.validationMessage);
   }
 
   async getPasswordValidationMessage() {
-    return await this.passwordInput.evaluate((el) => el.validationMessage);
+    return await this.passwordInput.evaluate(el => el.validationMessage);
   }
 
   // Check for specific Auth0 elements

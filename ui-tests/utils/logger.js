@@ -1,4 +1,4 @@
-// ui-tests/utils/logger.js
+﻿// ui-tests/utils/logger.js
 
 const fs = require('fs');
 const path = require('path');
@@ -47,12 +47,6 @@ class Logger {
    */
   writeLog(level, message, data = null) {
     const timestamp = this.getTimestamp();
-    const logEntry = {
-      timestamp,
-      level,
-      message,
-      ...(data && { data })
-    };
 
     const logString = `[${timestamp}] [${level}] ${message}${data ? ' | ' + JSON.stringify(data) : ''}\n`;
 
