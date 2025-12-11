@@ -1,0 +1,233 @@
+[2025-12-10T07:06:21.332Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:21.333Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:21.333Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:21.332Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:21.335Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:21.334Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:27.383Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:27.386Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_006
+[2025-12-10T07:06:27.392Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:27.395Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_002b
+[2025-12-10T07:06:27.395Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:27.396Z] [INFO] 📍 STEP: Login - Attempting login with: root.admin@minesafety.com
+[2025-12-10T07:06:27.398Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:27.397Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_002
+[2025-12-10T07:06:27.401Z] [INFO] 📍 STEP: Login - Attempting login with: kavitha.bharathiraja@brillersys.com
+[2025-12-10T07:06:27.402Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_003
+[2025-12-10T07:06:27.423Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:27.426Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_007
+[2025-12-10T07:06:27.428Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:27.430Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_001
+[2025-12-10T07:06:27.477Z] [SUCCESS] Test PASSED: TC_LOGIN_001: Login page elements visibility
+[2025-12-10T07:06:27.645Z] [SUCCESS] Test PASSED: TC_LOGIN_007: Empty password validation
+[2025-12-10T07:06:27.846Z] [DEBUG] Invalid email "invalid-email" handled correctly
+[2025-12-10T07:06:27.848Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:28.016Z] [SUCCESS] Test PASSED: TC_LOGIN_006: Empty email validation
+[2025-12-10T07:06:28.714Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:28.747Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:28.855Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:29.660Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:06:29.661Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:06:30.143Z] [SUCCESS] Test PASSED: TC_LOGIN_002b: Login with valid SUPER_ADMIN credentials
+[2025-12-10T07:06:30.256Z] [SUCCESS] Test PASSED: TC_LOGIN_002: Login with valid ROOT_ADMIN credentials
+[2025-12-10T07:06:30.819Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:30.915Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:30.944Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:30.996Z] [DEBUG] Invalid email "test@" handled correctly
+[2025-12-10T07:06:30.997Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:31.481Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:31.482Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_008
+[2025-12-10T07:06:31.498Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:31.499Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_009
+[2025-12-10T07:06:31.530Z] [SUCCESS] Test PASSED: TC_LOGIN_009: Password masking
+[2025-12-10T07:06:31.593Z] [SUCCESS] Test PASSED: TC_LOGIN_008: Both fields empty validation
+[2025-12-10T07:06:31.962Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:32.051Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:33.206Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:33.208Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_010
+[2025-12-10T07:06:33.260Z] [WARN] Password visibility toggle not found
+[2025-12-10T07:06:33.281Z] [SUCCESS] Test PASSED: TC_LOGIN_010: Password visibility toggle
+[2025-12-10T07:06:33.683Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:33.685Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_012
+[2025-12-10T07:06:33.699Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:33.703Z] [SUCCESS] Test PASSED: TC_LOGIN_003: Invalid email format error
+[2025-12-10T07:06:33.788Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:33.790Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_011
+[2025-12-10T07:06:33.909Z] [SUCCESS] Test PASSED: TC_LOGIN_011: Forgot password link
+[2025-12-10T07:06:34.015Z] [SUCCESS] Test PASSED: TC_LOGIN_012: Special characters in password
+[2025-12-10T07:06:34.718Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:34.888Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:34.908Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:34.932Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:35.014Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:35.013Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:35.014Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_013
+[2025-12-10T07:06:35.016Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_014
+[2025-12-10T07:06:35.015Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:35.016Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:37.338Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:37.341Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_015
+[2025-12-10T07:06:37.345Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:37.346Z] [INFO] 📍 STEP: Login - Attempting login with: ' OR '1'='1
+[2025-12-10T07:06:37.353Z] [WARN] TC_LOGIN_015 SKIPPED - Feature not available
+[2025-12-10T07:06:37.356Z] [SUCCESS] Test PASSED: TC_LOGIN_015: Remember Me functionality
+[2025-12-10T07:06:37.390Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:37.514Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:37.516Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:37.556Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:37.559Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_018
+[2025-12-10T07:06:37.743Z] [DEBUG] XSS payload "<script>alert("XSS")</script>" prevented
+[2025-12-10T07:06:37.741Z] [DEBUG] Button enabled after click
+[2025-12-10T07:06:37.744Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:37.744Z] [SUCCESS] Test PASSED: TC_LOGIN_018: Double click prevention
+[2025-12-10T07:06:37.783Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:37.785Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_019
+[2025-12-10T07:06:37.787Z] [INFO] 📍 STEP: Login - Attempting login with: kavitha.bharathiraja@brillersys.com
+[2025-12-10T07:06:38.413Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:39.395Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:06:39.864Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:40.368Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:40.371Z] [INFO] 📍 STEP: Login - Attempting login with: kavitha.bharathiraja@brillersys.com
+[2025-12-10T07:06:40.471Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:40.616Z] [DEBUG] XSS payload "<img src=x onerror=alert("XSS")>" prevented
+[2025-12-10T07:06:40.617Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:41.105Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:41.109Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_020
+[2025-12-10T07:06:41.901Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:06:41.935Z] [DEBUG] Current URL | {"url":"https://brillersys.net/minesafety/msm/Overview"}
+[2025-12-10T07:06:41.940Z] [SUCCESS] Test PASSED: TC_LOGIN_020: Unauthenticated access prevention
+[2025-12-10T07:06:42.172Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:42.403Z] [ERROR] Test FAILED: TC_LOGIN_016: Session management
+[2025-12-10T07:06:43.197Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:43.304Z] [DEBUG] XSS payload "javascript:alert("XSS")" prevented
+[2025-12-10T07:06:43.306Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:06:43.442Z] [SUCCESS] Test PASSED: TC_LOGIN_019: Back button security
+[2025-12-10T07:06:45.657Z] [SUCCESS] Login page loaded
+[2025-12-10T07:06:45.824Z] [DEBUG] XSS payload "<svg onload=alert("XSS")>" prevented
+[2025-12-10T07:06:45.825Z] [SUCCESS] Test PASSED: TC_LOGIN_014: XSS prevention
+[2025-12-10T07:06:57.643Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:06:57.649Z] [DEBUG] SQL payload "' OR '1'='1" prevented
+[2025-12-10T07:06:57.651Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:07:00.092Z] [SUCCESS] Login page loaded
+[2025-12-10T07:07:00.093Z] [INFO] 📍 STEP: Login - Attempting login with: admin'--
+[2025-12-10T07:07:20.234Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:07:20.241Z] [DEBUG] SQL payload "admin'--" prevented
+[2025-12-10T07:07:20.242Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:07:22.706Z] [SUCCESS] Login page loaded
+[2025-12-10T07:07:22.707Z] [INFO] 📍 STEP: Login - Attempting login with: ' OR '1'='1' --
+[2025-12-10T07:07:42.808Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:07:42.812Z] [DEBUG] SQL payload "' OR '1'='1' --" prevented
+[2025-12-10T07:07:42.814Z] [SUCCESS] Test PASSED: TC_LOGIN_013: SQL injection prevention
+[2025-12-10T07:44:29.822Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:29.915Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:29.935Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:30.108Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:30.117Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:30.132Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:35.858Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:35.860Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_002b
+[2025-12-10T07:44:35.861Z] [INFO] 📍 STEP: Login - Attempting login with: root.admin@minesafety.com
+[2025-12-10T07:44:36.097Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:36.099Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_001
+[2025-12-10T07:44:36.135Z] [SUCCESS] Test PASSED: TC_LOGIN_001: Login page elements visibility
+[2025-12-10T07:44:36.213Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:36.216Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_002
+[2025-12-10T07:44:36.217Z] [INFO] 📍 STEP: Login - Attempting login with: kavitha.bharathiraja@brillersys.com
+[2025-12-10T07:44:36.304Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:36.306Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_003
+[2025-12-10T07:44:36.389Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:36.390Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_006
+[2025-12-10T07:44:36.485Z] [DEBUG] Invalid email "invalid-email" handled correctly
+[2025-12-10T07:44:36.486Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:36.700Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:36.712Z] [SUCCESS] Test PASSED: TC_LOGIN_006: Empty email validation
+[2025-12-10T07:44:36.715Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_007
+[2025-12-10T07:44:36.983Z] [SUCCESS] Test PASSED: TC_LOGIN_007: Empty password validation
+[2025-12-10T07:44:38.338Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:38.329Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:38.379Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:38.776Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:44:38.878Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:44:39.168Z] [SUCCESS] Test PASSED: TC_LOGIN_002: Login with valid ROOT_ADMIN credentials
+[2025-12-10T07:44:39.332Z] [SUCCESS] Test PASSED: TC_LOGIN_002b: Login with valid SUPER_ADMIN credentials
+[2025-12-10T07:44:40.048Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:40.175Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:40.317Z] [DEBUG] Invalid email "test@" handled correctly
+[2025-12-10T07:44:40.318Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:40.604Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:41.296Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:41.297Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_009
+[2025-12-10T07:44:41.492Z] [SUCCESS] Test PASSED: TC_LOGIN_009: Password masking
+[2025-12-10T07:44:41.493Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:41.495Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_010
+[2025-12-10T07:44:41.709Z] [WARN] Password visibility toggle not found
+[2025-12-10T07:44:41.725Z] [SUCCESS] Test PASSED: TC_LOGIN_010: Password visibility toggle
+[2025-12-10T07:44:41.731Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:41.733Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_008
+[2025-12-10T07:44:41.950Z] [SUCCESS] Test PASSED: TC_LOGIN_008: Both fields empty validation
+[2025-12-10T07:44:43.233Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:43.227Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:43.248Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:43.438Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:43.443Z] [SUCCESS] Test PASSED: TC_LOGIN_003: Invalid email format error
+[2025-12-10T07:44:43.562Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:43.564Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_011
+[2025-12-10T07:44:43.660Z] [SUCCESS] Test PASSED: TC_LOGIN_011: Forgot password link
+[2025-12-10T07:44:44.032Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:44.034Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_012
+[2025-12-10T07:44:44.258Z] [SUCCESS] Test PASSED: TC_LOGIN_012: Special characters in password
+[2025-12-10T07:44:44.878Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:44.977Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:45.415Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:46.653Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:46.656Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_014
+[2025-12-10T07:44:46.657Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:46.687Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:46.693Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_013
+[2025-12-10T07:44:46.694Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:46.739Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:46.740Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_015
+[2025-12-10T07:44:46.746Z] [WARN] TC_LOGIN_015 SKIPPED - Feature not available
+[2025-12-10T07:44:46.748Z] [SUCCESS] Test PASSED: TC_LOGIN_015: Remember Me functionality
+[2025-12-10T07:44:47.827Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:47.829Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_018
+[2025-12-10T07:44:48.022Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:48.024Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_019
+[2025-12-10T07:44:48.026Z] [INFO] 📍 STEP: Login - Attempting login with: kavitha.bharathiraja@brillersys.com
+[2025-12-10T07:44:48.194Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:48.196Z] [INFO] 🚀 TEST STARTED: TC_LOGIN_020
+[2025-12-10T07:44:48.494Z] [DEBUG] Button enabled after click
+[2025-12-10T07:44:48.496Z] [SUCCESS] Test PASSED: TC_LOGIN_018: Double click prevention
+[2025-12-10T07:44:49.278Z] [DEBUG] Current URL | {"url":"https://brillersys.net/minesafety/msm/Overview"}
+[2025-12-10T07:44:49.283Z] [SUCCESS] Test PASSED: TC_LOGIN_020: Unauthenticated access prevention
+[2025-12-10T07:44:50.291Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:44:50.429Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:50.610Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:50.611Z] [INFO] 📍 STEP: Login - Attempting login with: ' OR '1'='1
+[2025-12-10T07:44:50.618Z] [DEBUG] XSS payload "<script>alert("XSS")</script>" prevented
+[2025-12-10T07:44:50.619Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:50.795Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:52.935Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:53.215Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:53.374Z] [DEBUG] XSS payload "<img src=x onerror=alert("XSS")>" prevented
+[2025-12-10T07:44:53.375Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:54.216Z] [SUCCESS] Test PASSED: TC_LOGIN_019: Back button security
+[2025-12-10T07:44:55.885Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:55.989Z] [DEBUG] XSS payload "javascript:alert("XSS")" prevented
+[2025-12-10T07:44:55.990Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:44:58.546Z] [SUCCESS] Login page loaded
+[2025-12-10T07:44:58.660Z] [DEBUG] XSS payload "<svg onload=alert("XSS")>" prevented
+[2025-12-10T07:44:58.661Z] [SUCCESS] Test PASSED: TC_LOGIN_014: XSS prevention
+[2025-12-10T07:45:10.926Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:45:10.941Z] [DEBUG] SQL payload "' OR '1'='1" prevented
+[2025-12-10T07:45:10.944Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:45:13.451Z] [SUCCESS] Login page loaded
+[2025-12-10T07:45:13.451Z] [INFO] 📍 STEP: Login - Attempting login with: admin'--
+[2025-12-10T07:45:33.602Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:45:33.609Z] [DEBUG] SQL payload "admin'--" prevented
+[2025-12-10T07:45:33.611Z] [INFO] Navigating to: https://brillersys.net/minesafety
+[2025-12-10T07:45:36.038Z] [SUCCESS] Login page loaded
+[2025-12-10T07:45:36.040Z] [INFO] 📍 STEP: Login - Attempting login with: ' OR '1'='1' --
+[2025-12-10T07:45:56.191Z] [SUCCESS] Logged in successfully
+[2025-12-10T07:45:56.197Z] [DEBUG] SQL payload "' OR '1'='1' --" prevented
+[2025-12-10T07:45:56.200Z] [SUCCESS] Test PASSED: TC_LOGIN_013: SQL injection prevention

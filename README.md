@@ -245,3 +245,14 @@ type: description
 - ✅ Security testing (SQL injection, XSS)
 - ✅ Session management
 - ✅ Remember me functionality
+
+## 🔄 CI/CD Pipeline
+
+This project uses GitHub Actions for continuous integration:
+- Automated test execution on every push
+- Playwright tests run on Node.js 20
+- Test reports uploaded as artifacts
+
+---
+
+**Branch Workflow:** Always create feature branches and use Pull Requests!

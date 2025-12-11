@@ -1,0 +1,13 @@
+{
+  "validOrganisation": {
+    "name": "Test Mining Corp",
+    "email": "test@mining.com",
+    "phoneNo": "+15551234567",
+    "address": {
+      "address": "123 Main St",
+      "country": "USA",
+      "state": "CA",
+      "zipCode": "90001"
+    }
+  }
+}

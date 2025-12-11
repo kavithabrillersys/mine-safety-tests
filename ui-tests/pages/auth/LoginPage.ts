@@ -1,10 +1,21 @@
-// ui-tests/pages/auth/LoginPage.js
+// ui-tests/pages/auth/LoginPage.ts
 
-const TestHelpers = require('../../utils/testHelpers');
-const logger = require('../../utils/logger');
+import { Page, Locator, BrowserContext } from '@playwright/test';
+import TestHelpers from '../../utils/testHelpers';
+import logger from '../../utils/logger';
 
 class LoginPage {
-  constructor(page) {
+  readonly page: Page;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly errorMessage: Locator;
+  readonly passwordToggle: Locator;
+  readonly forgotPasswordLink: Locator;
+  readonly rememberMeCheckbox: Locator;
+  readonly logoutButton: Locator;
+
+  constructor(page: Page) {
     this.page = page;
 
     // Auth0 login form selectors
@@ -24,7 +35,7 @@ class LoginPage {
     );
   }
 
-  async navigate() {
+  async navigate(): Promise<void> {
     const baseUrl = TestHelpers.getEnv('BASE_URL', 'https://brillersys.net/minesafety');
     logger.info(`Navigating to: ${baseUrl}`);
 
@@ -36,7 +47,7 @@ class LoginPage {
     logger.success('Login page loaded');
   }
 
-  async login(email, password) {
+  async login(email: string, password: string): Promise<void> {
     logger.step('Login', `Attempting login with: ${email}`);
 
     await this.emailInput.fill(email);
@@ -60,57 +71,57 @@ class LoginPage {
     }
   }
 
-  async enterEmail(email) {
+  async enterEmail(email: string): Promise<void> {
     await this.emailInput.fill(email);
   }
 
-  async enterPassword(password) {
+  async enterPassword(password: string): Promise<void> {
     await this.passwordInput.fill(password);
   }
 
-  async fillEmail(email) {
+  async fillEmail(email: string): Promise<void> {
     await this.emailInput.fill(email);
   }
 
-  async fillPassword(password) {
+  async fillPassword(password: string): Promise<void> {
     await this.passwordInput.fill(password);
   }
 
-  async clickLogin() {
+  async clickLogin(): Promise<void> {
     await this.loginButton.click();
   }
 
-  async isEmailVisible() {
+  async isEmailVisible(): Promise<boolean> {
     return await this.emailInput.isVisible();
   }
 
-  async isPasswordVisible() {
+  async isPasswordVisible(): Promise<boolean> {
     return await this.passwordInput.isVisible();
   }
 
-  async isLoginButtonVisible() {
+  async isLoginButtonVisible(): Promise<boolean> {
     return await this.loginButton.isVisible();
   }
 
-  async getPageTitle() {
+  async getPageTitle(): Promise<string> {
     return await this.page.title();
   }
 
-  async getCurrentURL() {
+  async getCurrentURL(): Promise<string> {
     return this.page.url();
   }
 
-  async isLoggedIn() {
+  async isLoggedIn(): Promise<boolean> {
     const url = this.page.url();
     return url.includes('Overview');
   }
 
   // Error handling methods
-  async getErrorMessage() {
+  async getErrorMessage(): Promise<string> {
     try {
       await this.errorMessage.first().waitFor({ state: 'visible', timeout: 3000 });
       const errorText = await this.errorMessage.first().textContent();
-      return errorText.trim();
+      return errorText?.trim() || '';
     } catch {
       // Check for Auth0 specific error messages
       const auth0Error = await this.page
@@ -118,21 +129,21 @@ class LoginPage {
         .first()
         .textContent()
         .catch(() => '');
-      return auth0Error.trim() || 'No error message found';
+      return auth0Error?.trim() || 'No error message found';
     }
   }
 
-  async hasErrorMessage() {
+  async hasErrorMessage(): Promise<boolean> {
     return await TestHelpers.elementExists(this.errorMessage);
   }
 
   // Password masking and visibility methods
-  async isPasswordMasked() {
+  async isPasswordMasked(): Promise<boolean> {
     const inputType = await this.passwordInput.getAttribute('type');
     return inputType === 'password';
   }
 
-  async togglePasswordVisibility() {
+  async togglePasswordVisibility(): Promise<void> {
     try {
       const toggleButton = this.passwordToggle.first();
       const isVisible = await toggleButton.isVisible({ timeout: 2000 });
@@ -147,20 +158,20 @@ class LoginPage {
   }
 
   // Forgot password methods
-  async hasForgotPasswordLink() {
+  async hasForgotPasswordLink(): Promise<boolean> {
     return await TestHelpers.elementExists(this.forgotPasswordLink);
   }
 
-  async clickForgotPassword() {
+  async clickForgotPassword(): Promise<void> {
     await this.forgotPasswordLink.first().click();
   }
 
   // Remember Me methods
-  async hasRememberMeCheckbox() {
+  async hasRememberMeCheckbox(): Promise<boolean> {
     return await TestHelpers.elementExists(this.rememberMeCheckbox);
   }
 
-  async checkRememberMe() {
+  async checkRememberMe(): Promise<void> {
     try {
       const checkbox = this.rememberMeCheckbox.first();
       if (await checkbox.isVisible({ timeout: 2000 })) {
@@ -172,7 +183,7 @@ class LoginPage {
   }
 
   // Login button state
-  async isLoginButtonDisabled() {
+  async isLoginButtonDisabled(): Promise<boolean> {
     try {
       const isDisabled = await this.loginButton.isDisabled();
       return isDisabled;
@@ -181,12 +192,12 @@ class LoginPage {
     }
   }
 
-  async getLoginButton() {
+  async getLoginButton(): Promise<Locator> {
     return this.loginButton;
   }
 
   // Logout functionality
-  async logout() {
+  async logout(): Promise<void> {
     try {
       // First check if we're on a logged-in page
       if (!(await this.isLoggedIn())) {
@@ -195,7 +206,7 @@ class LoginPage {
       }
 
       // Look for logout button/link
-      const logoutElements = [
+      const logoutElements: Locator[] = [
         this.page.locator('button:has-text("Logout")'),
         this.page.locator('button:has-text("Log out")'),
         this.page.locator('a:has-text("Logout")'),
@@ -223,55 +234,56 @@ class LoginPage {
       await TestHelpers.clearSession(this.page.context());
       await this.navigate();
     } catch (error) {
-      logger.error('Logout error', { error: error.message });
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      logger.error('Logout error', { error: errorMessage });
     }
   }
 
-  async clearEmailField() {
+  async clearEmailField(): Promise<void> {
     await this.emailInput.clear();
   }
 
-  async clearPasswordField() {
+  async clearPasswordField(): Promise<void> {
     await this.passwordInput.clear();
   }
 
   // Get current form values (for validation testing)
-  async getEmailValue() {
+  async getEmailValue(): Promise<string> {
     return await this.emailInput.inputValue();
   }
 
-  async getPasswordValue() {
+  async getPasswordValue(): Promise<string> {
     return await this.passwordInput.inputValue();
   }
 
   // Check if fields are required
-  async isEmailRequired() {
+  async isEmailRequired(): Promise<boolean> {
     const required = await this.emailInput.getAttribute('required');
     return required !== null;
   }
 
-  async isPasswordRequired() {
+  async isPasswordRequired(): Promise<boolean> {
     const required = await this.passwordInput.getAttribute('required');
     return required !== null;
   }
 
   // Browser validation message (HTML5 validation)
-  async getEmailValidationMessage() {
-    return await this.emailInput.evaluate(el => el.validationMessage);
+  async getEmailValidationMessage(): Promise<string> {
+    return await this.emailInput.evaluate((el: HTMLInputElement) => el.validationMessage);
   }
 
-  async getPasswordValidationMessage() {
-    return await this.passwordInput.evaluate(el => el.validationMessage);
+  async getPasswordValidationMessage(): Promise<string> {
+    return await this.passwordInput.evaluate((el: HTMLInputElement) => el.validationMessage);
   }
 
   // Check for specific Auth0 elements
-  async isAuth0LoginForm() {
+  async isAuth0LoginForm(): Promise<boolean> {
     const auth0Elements = await this.page.locator('.auth0-lock, [data-auth0]').count();
     return auth0Elements > 0;
   }
 
   // Wait for navigation after login attempt
-  async waitForNavigation(timeout = 15000) {
+  async waitForNavigation(timeout: number = 15000): Promise<void> {
     try {
       await this.page.waitForNavigation({ timeout });
     } catch (error) {
@@ -280,9 +292,9 @@ class LoginPage {
   }
 
   // Screenshot for debugging
-  async takeScreenshot(filename) {
+  async takeScreenshot(filename: string): Promise<void> {
     await TestHelpers.takeScreenshot(this.page, filename);
   }
 }
 
-module.exports = LoginPage;
+export default LoginPage;

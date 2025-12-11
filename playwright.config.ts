@@ -1,13 +1,12 @@
-// playwright.config.js - CommonJS version
-const { defineConfig, devices } = require('@playwright/test');
-const dotenv = require('dotenv');
-const path = require('path');
+import { defineConfig, devices } from '@playwright/test';
+import * as dotenv from 'dotenv';
+import * as path from 'path';
 
 // Load environment variables
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
-module.exports = defineConfig({
-  testDir: './ui-tests',
+export default defineConfig({
+  testDir: './ui-tests/e2e',
 
   timeout: 30 * 1000,
   fullyParallel: true,

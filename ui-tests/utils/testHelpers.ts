@@ -1,16 +1,23 @@
-// ui-tests/utils/testHelpers.js
+// ============================================
+// FILE: ui-tests/utils/testHelpers.ts
+// ============================================
 
-const path = require('path');
-const fs = require('fs');
+import { Page, Locator, BrowserContext } from '@playwright/test';
+import * as path from 'path';
+import * as fs from 'fs';
 
 class TestHelpers {
   /**
    * Take a screenshot with a descriptive filename
-   * @param {Page} page - Playwright page object
-   * @param {string} testName - Name of the test
-   * @param {string} description - Description for the screenshot
+   * @param page - Playwright page object
+   * @param testName - Name of the test
+   * @param description - Description for the screenshot
    */
-  static async takeScreenshot(page, testName, description = '') {
+  static async takeScreenshot(
+    page: Page,
+    testName: string,
+    description: string = ''
+  ): Promise<string> {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
     const filename = `${testName}-${description}-${timestamp}.png`
       .replace(/\s+/g, '-')
@@ -30,10 +37,10 @@ class TestHelpers {
 
   /**
    * Wait for element to be visible with custom timeout
-   * @param {Locator} element - Playwright locator
-   * @param {number} timeout - Timeout in milliseconds
+   * @param element - Playwright locator
+   * @param timeout - Timeout in milliseconds
    */
-  static async waitForElement(element, timeout = 10000) {
+  static async waitForElement(element: Locator, timeout: number = 10000): Promise<boolean> {
     try {
       await element.waitFor({ state: 'visible', timeout });
       return true;
@@ -45,11 +52,15 @@ class TestHelpers {
 
   /**
    * Wait for URL to match pattern
-   * @param {Page} page - Playwright page object
-   * @param {RegExp|string} pattern - URL pattern to match
-   * @param {number} timeout - Timeout in milliseconds
+   * @param page - Playwright page object
+   * @param pattern - URL pattern to match
+   * @param timeout - Timeout in milliseconds
    */
-  static async waitForURL(page, pattern, timeout = 15000) {
+  static async waitForURL(
+    page: Page,
+    pattern: RegExp | string,
+    timeout: number = 15000
+  ): Promise<boolean> {
     try {
       await page.waitForURL(pattern, { timeout });
       return true;
@@ -62,10 +73,10 @@ class TestHelpers {
 
   /**
    * Wait for network to be idle
-   * @param {Page} page - Playwright page object
-   * @param {number} timeout - Timeout in milliseconds
+   * @param page - Playwright page object
+   * @param timeout - Timeout in milliseconds
    */
-  static async waitForNetworkIdle(page, timeout = 30000) {
+  static async waitForNetworkIdle(page: Page, timeout: number = 30000): Promise<boolean> {
     try {
       await page.waitForLoadState('networkidle', { timeout });
       return true;
@@ -76,10 +87,25 @@ class TestHelpers {
   }
 
   /**
-   * Clear all cookies and local storage
-   * @param {BrowserContext} context - Playwright context object
+   * Wait for navigation after action
+   * @param page - Playwright page object
+   * @param timeout - Timeout in milliseconds
    */
-  static async clearSession(context) {
+  static async waitForNavigation(page: Page, timeout: number = 15000): Promise<boolean> {
+    try {
+      await page.waitForLoadState('networkidle', { timeout });
+      return true;
+    } catch (error) {
+      console.error(`❌ Navigation timeout after ${timeout}ms`);
+      return false;
+    }
+  }
+
+  /**
+   * Clear all cookies and local storage
+   * @param context - Playwright context object
+   */
+  static async clearSession(context: BrowserContext): Promise<void> {
     await context.clearCookies();
     await context.clearPermissions();
     console.log('🧹 Session cleared (cookies and permissions)');
@@ -87,10 +113,10 @@ class TestHelpers {
 
   /**
    * Generate random email for testing
-   * @param {string} prefix - Email prefix
-   * @returns {string} Random email
+   * @param prefix - Email prefix
+   * @returns Random email
    */
-  static generateRandomEmail(prefix = 'test') {
+  static generateRandomEmail(prefix: string = 'test'): string {
     const timestamp = Date.now();
     const random = Math.floor(Math.random() * 10000);
     return `${prefix}-${timestamp}-${random}@example.com`;
@@ -98,10 +124,10 @@ class TestHelpers {
 
   /**
    * Generate random password
-   * @param {number} length - Password length
-   * @returns {string} Random password
+   * @param length - Password length
+   * @returns Random password
    */
-  static generateRandomPassword(length = 12) {
+  static generateRandomPassword(length: number = 12): string {
     const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     const lowercase = 'abcdefghijklmnopqrstuvwxyz';
     const numbers = '0123456789';
@@ -126,10 +152,10 @@ class TestHelpers {
 
   /**
    * Check if element exists on page
-   * @param {Locator} element - Playwright locator
-   * @returns {boolean} True if element exists
+   * @param element - Playwright locator
+   * @returns True if element exists
    */
-  static async elementExists(element) {
+  static async elementExists(element: Locator): Promise<boolean> {
     try {
       const count = await element.count();
       return count > 0;
@@ -140,19 +166,23 @@ class TestHelpers {
 
   /**
    * Get current timestamp for logging
-   * @returns {string} Formatted timestamp
+   * @returns Formatted timestamp
    */
-  static getTimestamp() {
+  static getTimestamp(): string {
     return new Date().toISOString();
   }
 
   /**
    * Retry an action multiple times
-   * @param {Function} action - Async function to retry
-   * @param {number} maxRetries - Maximum number of retries
-   * @param {number} delay - Delay between retries in ms
+   * @param action - Async function to retry
+   * @param maxRetries - Maximum number of retries
+   * @param delay - Delay between retries in ms
    */
-  static async retryAction(action, maxRetries = 3, delay = 1000) {
+  static async retryAction<T>(
+    action: () => Promise<T>,
+    maxRetries: number = 3,
+    delay: number = 1000
+  ): Promise<T> {
     for (let i = 0; i < maxRetries; i++) {
       try {
         return await action();
@@ -164,33 +194,34 @@ class TestHelpers {
         await this.sleep(delay);
       }
     }
+    throw new Error('Retry failed');
   }
 
   /**
    * Sleep for specified milliseconds
-   * @param {number} ms - Milliseconds to sleep
+   * @param ms - Milliseconds to sleep
    */
-  static async sleep(ms) {
+  static async sleep(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
   /**
    * Get environment variable with fallback
-   * @param {string} key - Environment variable key
-   * @param {string} defaultValue - Default value if not found
-   * @returns {string} Environment variable value or default
+   * @param key - Environment variable key
+   * @param defaultValue - Default value if not found
+   * @returns Environment variable value or default
    */
-  static getEnv(key, defaultValue = '') {
+  static getEnv(key: string, defaultValue: string = ''): string {
     return process.env[key] || defaultValue;
   }
 
   /**
    * Format test duration
-   * @param {number} startTime - Start time in ms
-   * @param {number} endTime - End time in ms
-   * @returns {string} Formatted duration
+   * @param startTime - Start time in ms
+   * @param endTime - End time in ms
+   * @returns Formatted duration
    */
-  static formatDuration(startTime, endTime) {
+  static formatDuration(startTime: number, endTime: number): string {
     const duration = endTime - startTime;
     const seconds = Math.floor(duration / 1000);
     const milliseconds = duration % 1000;
@@ -198,4 +229,4 @@ class TestHelpers {
   }
 }
 
-module.exports = TestHelpers;
+export default TestHelpers;

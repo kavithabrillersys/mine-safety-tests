@@ -1,9 +1,14 @@
-﻿// ui-tests/utils/logger.js
+﻿// ============================================
+// FILE: ui-tests/utils/logger.ts
+// ============================================
 
-const fs = require('fs');
-const path = require('path');
+import * as fs from 'fs';
+import * as path from 'path';
 
 class Logger {
+  private logDir: string;
+  private logFile: string;
+
   constructor() {
     this.logDir = 'logs';
     this.logFile = path.join(this.logDir, `test-${this.getDateString()}.log`);
@@ -13,7 +18,7 @@ class Logger {
   /**
    * Ensure log directory exists
    */
-  ensureLogDirectory() {
+  private ensureLogDirectory(): void {
     if (!fs.existsSync(this.logDir)) {
       fs.mkdirSync(this.logDir, { recursive: true });
     }
@@ -21,9 +26,9 @@ class Logger {
 
   /**
    * Get current date string for log filename
-   * @returns {string} Date string in YYYY-MM-DD format
+   * @returns Date string in YYYY-MM-DD format
    */
-  getDateString() {
+  private getDateString(): string {
     const now = new Date();
     const year = now.getFullYear();
     const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -33,21 +38,20 @@ class Logger {
 
   /**
    * Get current timestamp
-   * @returns {string} Formatted timestamp
+   * @returns Formatted timestamp
    */
-  getTimestamp() {
+  private getTimestamp(): string {
     return new Date().toISOString();
   }
 
   /**
    * Write log to file and console
-   * @param {string} level - Log level (INFO, ERROR, WARN, DEBUG)
-   * @param {string} message - Log message
-   * @param {Object} data - Additional data to log
+   * @param level - Log level (INFO, ERROR, WARN, DEBUG)
+   * @param message - Log message
+   * @param data - Additional data to log
    */
-  writeLog(level, message, data = null) {
+  private writeLog(level: string, message: string, data: any = null): void {
     const timestamp = this.getTimestamp();
-
     const logString = `[${timestamp}] [${level}] ${message}${data ? ' | ' + JSON.stringify(data) : ''}\n`;
 
     // Write to file
@@ -59,11 +63,11 @@ class Logger {
 
   /**
    * Console log with color coding
-   * @param {string} level - Log level
-   * @param {string} message - Log message
-   * @param {Object} data - Additional data
+   * @param level - Log level
+   * @param message - Log message
+   * @param data - Additional data
    */
-  consoleLog(level, message, data = null) {
+  private consoleLog(level: string, message: string, data: any = null): void {
     const timestamp = this.getTimestamp();
     const prefix = `[${timestamp}] [${level}]`;
 
@@ -90,64 +94,64 @@ class Logger {
 
   /**
    * Log info message
-   * @param {string} message - Message to log
-   * @param {Object} data - Additional data
+   * @param message - Message to log
+   * @param data - Additional data
    */
-  info(message, data = null) {
+  info(message: string, data: any = null): void {
     this.writeLog('INFO', message, data);
   }
 
   /**
    * Log success message
-   * @param {string} message - Message to log
-   * @param {Object} data - Additional data
+   * @param message - Message to log
+   * @param data - Additional data
    */
-  success(message, data = null) {
+  success(message: string, data: any = null): void {
     this.writeLog('SUCCESS', message, data);
   }
 
   /**
    * Log error message
-   * @param {string} message - Message to log
-   * @param {Object} data - Additional data
+   * @param message - Message to log
+   * @param data - Additional data
    */
-  error(message, data = null) {
+  error(message: string, data: any = null): void {
     this.writeLog('ERROR', message, data);
   }
 
   /**
    * Log warning message
-   * @param {string} message - Message to log
-   * @param {Object} data - Additional data
+   * @param message - Message to log
+   * @param data - Additional data
    */
-  warn(message, data = null) {
+  warn(message: string, data: any = null): void {
     this.writeLog('WARN', message, data);
   }
 
   /**
    * Log debug message
-   * @param {string} message - Message to log
-   * @param {Object} data - Additional data
+   * @param message - Message to log
+   * @param data - Additional data
    */
-  debug(message, data = null) {
+  debug(message: string, data: any = null): void {
     this.writeLog('DEBUG', message, data);
   }
 
   /**
    * Log test start
-   * @param {string} testName - Name of the test
+   * @param testName - Name of the test
    */
-  testStart(testName) {
+  testStart(testName: string): void {
     this.info(`🚀 TEST STARTED: ${testName}`);
   }
 
   /**
    * Log test end
-   * @param {string} testName - Name of the test
-   * @param {string} status - Test status (PASSED/FAILED)
-   * @param {number} duration - Test duration in ms
+   * @param testName - Name of the test
+   * @param status - Test status (PASSED/FAILED)
+   * @param duration - Test duration in ms
    */
-  testEnd(testName, status, duration = null) {
+  testEnd(testName: string, status: string, duration: number | null = null): void {
     const durationStr = duration ? ` (${duration}ms)` : '';
     if (status === 'PASSED') {
       this.success(`✅ TEST PASSED: ${testName}${durationStr}`);
@@ -158,46 +162,46 @@ class Logger {
 
   /**
    * Log test step
-   * @param {string} stepName - Name of the step
-   * @param {string} description - Step description
+   * @param stepName - Name of the step
+   * @param description - Step description
    */
-  step(stepName, description = '') {
+  step(stepName: string, description: string = ''): void {
     this.info(`📍 STEP: ${stepName}${description ? ' - ' + description : ''}`);
   }
 
   /**
    * Log API request
-   * @param {string} method - HTTP method
-   * @param {string} url - Request URL
-   * @param {Object} payload - Request payload
+   * @param method - HTTP method
+   * @param url - Request URL
+   * @param payload - Request payload
    */
-  apiRequest(method, url, payload = null) {
+  apiRequest(method: string, url: string, payload: any = null): void {
     this.debug(`🌐 API REQUEST: ${method} ${url}`, payload);
   }
 
   /**
    * Log API response
-   * @param {number} status - Response status code
-   * @param {string} url - Request URL
-   * @param {Object} data - Response data
+   * @param status - Response status code
+   * @param url - Request URL
+   * @param data - Response data
    */
-  apiResponse(status, url, data = null) {
+  apiResponse(status: number, url: string, data: any = null): void {
     this.debug(`📡 API RESPONSE: ${status} ${url}`, data);
   }
 
   /**
    * Log screenshot taken
-   * @param {string} path - Screenshot file path
+   * @param screenshotPath - Screenshot file path
    */
-  screenshot(path) {
-    this.info(`📸 Screenshot saved: ${path}`);
+  screenshot(screenshotPath: string): void {
+    this.info(`📸 Screenshot saved: ${screenshotPath}`);
   }
 
   /**
    * Clear old log files (keep last N days)
-   * @param {number} daysToKeep - Number of days to keep logs
+   * @param daysToKeep - Number of days to keep logs
    */
-  cleanOldLogs(daysToKeep = 7) {
+  cleanOldLogs(daysToKeep: number = 7): void {
     const files = fs.readdirSync(this.logDir);
     const now = Date.now();
     const maxAge = daysToKeep * 24 * 60 * 60 * 1000;
@@ -216,4 +220,4 @@ class Logger {
 }
 
 // Export singleton instance
-module.exports = new Logger();
+export default new Logger();
