@@ -35,7 +35,7 @@ jobs:
       - name: Create .env file
         run: |
           echo "BASE_URL=${{ secrets.BASE_URL }}" >> .env
-          echo "ROOT_ADMIN_EMAIL=${{ secretsROOT_ADMIN_EMAIL }}" >> .env
+          echo "ROOT_ADMIN_EMAIL=${{ secrets.ROOT_ADMIN_EMAIL }}" >> .env
           echo "ROOT_ADMIN_PASSWORD=${{ secrets.ROOT_ADMIN_PASSWORD }}" >> .env
           echo "SUPER_ADMIN_EMAIL=${{ secrets.SUPER_ADMIN_EMAIL }}" >> .env
           echo "SUPER_ADMIN_PASSWORD=${{ secrets.SUPER_ADMIN_PASSWORD }}" >> .env
