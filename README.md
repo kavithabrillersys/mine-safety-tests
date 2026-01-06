@@ -1,303 +1,313 @@
 # Mine Safety Test Automation Framework
 
-Comprehensive automated testing framework for Mine Safety application with TypeScript support for both UI and API tests.
+Comprehensive end-to-end test automation framework for Mine Safety application using TypeScript and Playwright.
 
 ## 📋 Table of Contents
 
-- [Overview](#overview)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Running Tests](#running-tests)
-- [Test Reports](#test-reports)
-- [Development Guidelines](#development-guidelines)
-- [Contributing](#contributing)
+* [Overview](#overview)
+* [Project Structure](#project-structure)
+* [Prerequisites](#prerequisites)
+* [Installation](#installation)
+* [Configuration](#configuration)
+* [Running Tests](#running-tests)
+* [Test Reports](#test-reports)
+* [Features](#features)
+* [Development Guidelines](#development-guidelines)
+* [Contributing](#contributing)
 
 ## 🎯 Overview
 
-This framework provides end-to-end testing for the Mine Safety application, covering:
+This framework provides comprehensive E2E testing for the Mine Safety application with:
 
 **UI Tests (Playwright + TypeScript):**
-- Authentication & Authorization
-- User Management
-- Security Testing (SQL Injection, XSS)
-- Session Management
 
-**API Tests (Mocha + Chai + TypeScript):**
-- Organisation Management
-- User APIs
-- Site Management
-- Form Templates & Submissions
+* ✅ Root Admin authentication and organization management
+* ✅ Super Admin authentication, employee management, and site management
+* ✅ Forms management with PDF generation (MSHA Form 5000)
+* ✅ API cleanup integration for test data isolation
+* ✅ Security testing (SQL injection, XSS prevention)
 
 **Tech Stack:**
-- **TypeScript** 5.9.3 - Type-safe test development
-- **Playwright** 1.57.0 - UI test automation
-- **Mocha** 11.7.5 + **Chai** 6.2.1 - API test framework
-- **Axios** - HTTP client for API tests
-- **Faker.js** - Test data generation
-- **ESLint** - Code linting
-- **ts-node** - TypeScript execution
+
+* **TypeScript** 5.9.3 - Type-safe test development
+* **Playwright** 1.57.0 - UI test automation
+* **pdf-parse** 2.4.5 - PDF content validation
+* **Node.js** 18+ - Runtime environment
 
 ## 📁 Project Structure
+
 ```
 mine-safety-tests/
-├── ui-tests/                  # UI Tests (TypeScript + Playwright)
-│   ├── e2e/                   # End-to-end UI tests
-│   │   └── auth/
-│   │       └── login.spec.ts
-│   ├── pages/                 # Page Object Models
-│   │   └── auth/
-│   │       └── LoginPage.ts
-│   ├── fixtures/              # UI test data
+│
+├── .github/
+│   └── workflows/
+│       └── playwright.yml           # CI/CD workflow (Chromium only)
+│
+├── ui-tests/
+│   ├── rootadmin/                   # Root Admin Tests
+│   │   ├── e2e/
+│   │   │   └── auth/
+│   │   │       ├── login.spec.ts
+│   │   │       └── Organizations.spec.ts
+│   │   └── pages/
+│   │       └── auth/
+│   │           ├── LoginPage.ts
+│   │           └── OrganizationsPage.ts
+│   │
+│   ├── superadmin/                  # Super Admin Tests
+│   │   ├── e2e/
+│   │   │   └── auth/
+│   │   │       ├── login.spec.ts
+│   │   │       ├── Employees.spec.ts
+│   │   │       └── sites.spec.ts
+│   │   └── pages/
+│   │       └── auth/
+│   │           ├── LoginPage.ts
+│   │           ├── EmployeesPage.ts
+│   │           └── SitesPage.ts
+│   │
+│   ├── forms/                       # Forms Tests
+│   │   ├── e2e/
+│   │   │   └── auth/
+│   │   │       └── msha5000.spec.ts
+│   │   ├── pages/
+│   │   │   └── auth/
+│   │   │       └── msha5000Page.ts
+│   │   └── downloads/               # Downloaded PDFs (gitignored)
+│   │       └── MSHA_5000_*.pdf
+│   │
+│   ├── fixtures/                    # Test data
 │   │   └── auth/
 │   │       └── testData.ts
-│   └── utils/                 # UI test utilities
-│       ├── testHelpers.ts
-│       └── logger.ts
-├── api-tests/                 # API Tests (TypeScript + Mocha)
-│   ├── e2e/                   # API test specs
-│   │   └── organisation/
-│   │       └── create-organisation.spec.ts
-│   ├── pages/                 # API service layer
-│   │   └── organisationService.ts
-│   ├── fixtures/              # API test data
-│   │   └── organisation.json
-│   └── utils/                 # API test utilities
-│       ├── apiClient.ts
-│       ├── assertions.ts
-│       ├── authHelper.ts
-│       ├── config.ts
-│       ├── dataGenerator.ts
-│       └── logger.ts
-├── reports/                   # Test reports (auto-generated)
-├── logs/                      # Test execution logs
-├── playwright.config.ts       # Playwright configuration
-├── tsconfig.json             # TypeScript configuration
-├── eslint.config.js          # ESLint configuration
-├── .env                      # Environment variables (not in git)
-└── package.json              # Dependencies
+│   │
+│   └── utils/                       # Shared utilities
+│       ├── apiHelpers.ts            # API helper for cleanup
+│       ├── testHelpers.ts           # Test utilities
+│       └── logger.ts                # Logger utility
+│
+├── reports/                         # Test reports (auto-generated)
+│   ├── test-results.json
+│   └── html-report/
+│       └── index.html
+│
+├── test-results/                    # Playwright artifacts
+│   └── .last-run.json
+│
+├── screenshots/                     # Test failure screenshots
+│   └── tc_login_*/
+│
+├── logs/                           # Execution logs (gitignored)
+│   └── test-YYYY-MM-DD.log
+│
+├── node_modules/                   # Dependencies (not in git)
+│
+├── .env                            # Environment variables (not in git)
+├── .gitignore                      # Git ignore rules
+├── package.json                    # Project dependencies
+├── package-lock.json               # Locked dependencies
+├── playwright.config.ts            # Playwright configuration
+├── tsconfig.json                   # TypeScript configuration
+├── eslint.config.js                # ESLint configuration
+└── README.md                       # This file
 ```
 
 ## ✅ Prerequisites
 
-- **Node.js** >= 18.x
-- **npm** >= 9.x
-- **Git**
-- **TypeScript** knowledge (basic)
+* **Node.js** >= 18.x
+* **npm** >= 9.x
+* **Git**
+* **Basic TypeScript knowledge**
 
 ## 🚀 Installation
 
-1. **Clone the repository:**
+### 1. Clone the repository
+
 ```bash
-git clone https://github.com/brillersys/mine-safety-test-automation.git
-cd mine-safety-test-automation
+git clone <https://github.com/kavithabrillersys/mine-safety-tests.git>
+cd mine-safety-tests
 ```
 
-2. **Install dependencies:**
+### 2. Install dependencies
+
 ```bash
 npm install
 ```
 
-3. **Install Playwright browsers:**
+### 3. Install Playwright browsers
+
 ```bash
-npx playwright install
+npx playwright install chromium
 ```
 
 ## ⚙️ Configuration
 
-1. **Create `.env` file** in the project root:
+### Create a `.env` file in the project root:
+
 ```env
-# UI Application URL
-BASE_URL=https://brillersys.net/minesafety
+# Application URL
+BASE_URL=https://your-application-url
 
-# API Configuration
-API_BASE_URL=http://localhost:8445
-API_TIMEOUT=30000
+# Root Admin Credentials
+ROOT_ADMIN_EMAIL=your-root-admin-email
+ROOT_ADMIN_PASSWORD=your-root-admin-password
 
-# Test Credentials - ROOT ADMIN
-ROOT_ADMIN_EMAIL=your-email@gmail.com
-ROOT_ADMIN_PASSWORD=your-password
+# Super Admin Credentials
+SUPER_ADMIN_EMAIL=your-super-admin-email
+SUPER_ADMIN_PASSWORD=your-super-admin-password
 
-# Test Credentials - SUPER ADMIN
-SUPER_ADMIN_EMAIL=super-admin@gmail.com
-SUPER_ADMIN_PASSWORD=super-password
-
-# API Test Credentials
-TEST_USERNAME=test@example.com
-TEST_PASSWORD=Test@1234
-
-# Debug Settings
-DEBUG=false
+# Test Configuration
+DEFAULT_TIMEOUT=30000
 HEADLESS=false
+
+# Browser Configuration
+VIEWPORT_WIDTH=1280
+VIEWPORT_HEIGHT=720
+
+# Test Environment
+TEST_ENV=your-environment
 ```
 
-2. **Never commit `.env`** - It's already in `.gitignore`
+> **Important:** Never commit the `.env` file. It is already included in `.gitignore`.
 
 ## 🧪 Running Tests
 
-### UI Tests (Playwright)
+### Run by Project
+
 ```bash
-# Run all UI tests
-npm run test:ui
+# Root Admin Tests
+npx playwright test --project=rootadmin
 
-# Run with browser visible
-npm run test:ui:headed
+# Super Admin Tests
+npx playwright test --project=superadmin
 
-# Run with debugging
-npm run test:ui:debug
+# Forms Tests
+npx playwright test --project=forms
 
-# Run specific browser
-npm run test:ui:chromium
-npm run test:ui:firefox
-npm run test:ui:webkit
+# Run ALL tests
+npx playwright test
 ```
 
-### API Tests (Mocha)
-```bash
-# Run all API tests
-npm run test:api
+### Run Specific Tests
 
-# Run organisation tests
-npm run test:api:org
+```bash
+# Run employee management tests
+npx playwright test Employees.spec.ts
+
+# Run MSHA form tests
+npx playwright test msha5000.spec.ts
+
+# Run organization tests
+npx playwright test Organizations.spec.ts
+
+# Run with headed browser
+npx playwright test --headed
+
+# Run with debug mode
+npx playwright test --debug
+
+# Run specific test by name
+npx playwright test -g "Add a new Employee"
 ```
 
-### Run All Tests
-```bash
-npm test
-```
+### Run by Browser
 
-### TypeScript Type Checking
 ```bash
-npm run type-check
+# Chromium
+npx playwright test --project=chromium
+
+# Firefox
+npx playwright test --project=firefox
+
+# WebKit
+npx playwright test --project=webkit
 ```
 
 ## 📊 Test Reports
 
-### View Playwright HTML report:
+### View HTML Report
+
 ```bash
-npm run report
+npx playwright show-report
 ```
 
-Reports are automatically generated in:
-- `reports/html-report/` - Playwright HTML report
-- `test-results/` - Test artifacts (screenshots, videos, traces)
-- `logs/` - Test execution logs
+### Reports Location
+
+* `reports/html-report/` - Playwright HTML report
+* `reports/test-results.json` - JSON test results
+* `test-results/` - Screenshots, videos, traces
+* `logs/` - Execution logs
+* `ui-tests/forms/downloads/` - Downloaded PDFs
+
+## 🔑 Key Features
+
+### 1. Employee Management with API Cleanup
+
+```typescript
+// Automatic cleanup after tests
+const employeeAPI = new EmployeeAPI(request);
+await employeeAPI.getAuthToken(page);
+await employeeAPI.deleteEmployees(['test-user@example.com']);
+```
+
+### 2. PDF Generation & Validation
+
+```typescript
+await form.fillSerialNumber('SN-12345');
+await form.fillFullName('John Doe');
+await form.clickGenerate();
+```
+
+### 3. Role-Based Test Organization
+
+* **Root Admin**: Organization management
+* **Super Admin**: Employees, sites, forms
+* **Forms**: PDF generation and validation
 
 ## 💻 Development Guidelines
 
 ### Code Quality
+
 ```bash
-# Lint your code
-npm run lint
-
-# Fix linting issues
-npm run lint:fix
-
-# Type check
 npm run type-check
+npm run lint
+npm run lint:fix
 ```
 
 ### Coding Standards
 
-**UI Tests:**
-- Use **Page Object Model** pattern
-- TypeScript for type safety
-- Store test data in `ui-tests/fixtures/`
-- Use meaningful test IDs (e.g., `TC_LOGIN_001`)
-
-**API Tests:**
-- Use **Service Layer** pattern (similar to Page Objects)
-- TypeScript interfaces for request/response types
-- Store test data in `api-tests/fixtures/`
-- Use descriptive test names
-
-**General:**
-- Avoid hardcoded waits
-- Use environment variables for credentials
-- Add JSDoc comments for complex functions
-- Handle errors gracefully
-
-### Git Workflow
-
-1. **Never push directly to `main`**
-2. Create feature branch:
-```bash
-git checkout -b feature/your-feature-name
-```
-
-3. Make changes and commit:
-```bash
-git add .
-git commit -m "feat: your feature description"
-```
-
-4. Push to remote:
-```bash
-git push origin feature/your-feature-name
-```
-
-5. Create Pull Request on GitHub
-6. Merge after review
-
-### Commit Message Format
-```
-type: description
-
-- Detail 1
-- Detail 2
-```
-
-**Types:**
-- `feat`: New feature
-- `fix`: Bug fix
-- `chore`: Maintenance
-- `docs`: Documentation
-- `test`: Test updates
-- `refactor`: Code refactoring
+* Page Object Model (POM)
+* Descriptive test IDs
+* Use `test.step()` for reporting
+* Cleanup test data in hooks
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
-
-## 📝 Test Coverage
-
-### UI Tests: 21 test cases
-- ✅ Valid credentials (Root Admin, Super Admin)
-- ✅ Invalid credentials & validation
-- ✅ Security testing (SQL injection, XSS)
-- ✅ Session management
-- ✅ Remember me functionality
-
-### API Tests: Framework Ready
-- ✅ Organisation CRUD operations
-- ⏸️ Ready for additional API modules
+2. Create a feature branch
+3. Follow coding standards
+4. Ensure tests pass locally
+5. Create a Pull Request
 
 ## 🔄 CI/CD Pipeline
 
-This project uses GitHub Actions for continuous integration:
-- Automated test execution on every push
-- TypeScript type checking
-- Playwright and Mocha tests
-- Test reports uploaded as artifacts
+* Runs on push and pull requests
+* Chromium-only execution for speed
+* HTML report and artifact uploads
 
 ## 🛠️ Technology Stack
 
-| Category | Technology | Version |
-|----------|-----------|---------|
-| Language | TypeScript | 5.9.3 |
-| UI Testing | Playwright | 1.57.0 |
-| API Testing | Mocha + Chai | 11.7.5 + 6.2.1 |
-| HTTP Client | Axios | 1.13.2 |
-| Test Data | Faker.js | 10.1.0 |
-| Runtime | Node.js | 18+ |
+| Component      | Technology     | Version |
+| -------------- | -------------- | ------- |
+| Language       | TypeScript     | 5.9.3   |
+| Test Framework | Playwright     | 1.57.0  |
+| PDF Parser     | pdf-parse      | 2.4.5   |
+| Runtime        | Node.js        | 18+     |
+| CI/CD          | GitHub Actions | Latest  |
+
+## 📄 License
+
+This project is proprietary and confidential.
 
 ---
 
-**Current Status:** ✅ TypeScript migration complete | 🧪 18 tests passing
-
-**Branch Workflow:** Always create feature branches and use Pull Requests!
+**Status:** ✅ Production Ready | 🧪 25+ Tests | 🚀 CI/CD Enabled

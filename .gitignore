@@ -12,6 +12,12 @@ package-lock.json
 # Reports
 reports/
 
+# Test Downloads
+ui-tests/forms/downloads/*.pdf
+ui-tests/superadmin/downloads/*.pdf
+ui-tests/rootadmin/downloads/*.pdf
+!ui-tests/**/downloads/.gitkeep
+
 # Environment
 .env
 
